@@ -212,6 +212,148 @@ func (s *OrganizationsService) ReviewPersonalAccessTokenRequest(ctx context.Cont
 	return s.client.Do(req, nil)
 }
 
+// ReviewPersonalAccessTokenRequestsRequest represents a request to approve or deny
+// multiple pending requests to access organization resources via fine-grained personal access tokens.
+type ReviewPersonalAccessTokenRequestsRequest struct {
+	// PatRequestIDs are the IDs of the requests to review. It must have between 1 and 100 IDs.
+	PatRequestIDs []int64 `json:"pat_request_ids,omitempty"`
+	// Action is the action to apply to the requests. Possible values are: approve, deny.
+	Action string `json:"action"`
+	// Reason is the reason for approving or denying the requests. It can have at most 1024 characters.
+	Reason *string `json:"reason,omitempty"`
+}
+
+// ReviewPersonalAccessTokenRequests approves or denies multiple pending requests to access organization resources via fine-grained personal access tokens.
+// Only GitHub Apps can call this API, using the `Personal access token requests` organization permissions (write).
+//
+// This method might return an *AcceptedError and a status code of 202. This is because this is the status that GitHub
+// returns to signify that it has now scheduled the review of the requests in a background task.
+//
+// GitHub API docs: https://docs.github.com/rest/orgs/personal-access-tokens?apiVersion=2022-11-28#review-requests-to-access-organization-resources-with-fine-grained-personal-access-tokens
+//
+//meta:operation POST /orgs/{org}/personal-access-token-requests
+func (s *OrganizationsService) ReviewPersonalAccessTokenRequests(ctx context.Context, org string, body ReviewPersonalAccessTokenRequestsRequest) (*Response, error) {
+	u := fmt.Sprintf("orgs/%v/personal-access-token-requests", org)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
+}
+
+// ListFineGrainedPersonalAccessTokenRequestRepositories lists the repositories that a fine-grained personal access token request is requesting access to.
+// Only GitHub Apps can call this API, using the `Personal access token requests` organization permissions (read).
+//
+// GitHub API docs: https://docs.github.com/rest/orgs/personal-access-tokens?apiVersion=2022-11-28#list-repositories-requested-to-be-accessed-by-a-fine-grained-personal-access-token
+//
+//meta:operation GET /orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories
+func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequestRepositories(ctx context.Context, org string, requestID int64, opts *ListOptions) ([]*Repository, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/personal-access-token-requests/%v/repositories", org, requestID)
+
+	u, err := addOptions(u, opts)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var repos []*Repository
+	resp, err := s.client.Do(req, &repos)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return repos, resp, nil
+}
+
+// UpdatePersonalAccessTokensAccessRequest represents a request to update the access
+// that multiple fine-grained personal access tokens have to organization resources.
+type UpdatePersonalAccessTokensAccessRequest struct {
+	// Action is the action to apply to the tokens. The only possible value is: revoke.
+	Action string `json:"action"`
+	// PatIDs are the IDs of the tokens. It must have between 1 and 100 IDs.
+	PatIDs []int64 `json:"pat_ids"`
+}
+
+// UpdatePersonalAccessTokensAccess updates the access that multiple fine-grained personal access tokens have to organization resources.
+// It can only revoke the existing access of the tokens.
+// Only GitHub Apps can call this API, using the `Personal access tokens` organization permissions (write).
+//
+// This method might return an *AcceptedError and a status code of 202. This is because this is the status that GitHub
+// returns to signify that it has now scheduled the update of the access in a background task.
+//
+// GitHub API docs: https://docs.github.com/rest/orgs/personal-access-tokens?apiVersion=2022-11-28#update-the-access-to-organization-resources-via-fine-grained-personal-access-tokens
+//
+//meta:operation POST /orgs/{org}/personal-access-tokens
+func (s *OrganizationsService) UpdatePersonalAccessTokensAccess(ctx context.Context, org string, body UpdatePersonalAccessTokensAccessRequest) (*Response, error) {
+	u := fmt.Sprintf("orgs/%v/personal-access-tokens", org)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
+}
+
+// UpdatePersonalAccessTokenAccessRequest represents a request to update the access
+// that a fine-grained personal access token has to organization resources.
+type UpdatePersonalAccessTokenAccessRequest struct {
+	// Action is the action to apply to the token. The only possible value is: revoke.
+	Action string `json:"action"`
+}
+
+// UpdatePersonalAccessTokenAccess updates the access that a fine-grained personal access token has to organization resources.
+// It can only revoke the existing access of the token.
+// Only GitHub Apps can call this API, using the `Personal access tokens` organization permissions (write).
+//
+// GitHub API docs: https://docs.github.com/rest/orgs/personal-access-tokens?apiVersion=2022-11-28#update-the-access-a-fine-grained-personal-access-token-has-to-organization-resources
+//
+//meta:operation POST /orgs/{org}/personal-access-tokens/{pat_id}
+func (s *OrganizationsService) UpdatePersonalAccessTokenAccess(ctx context.Context, org string, patID int64, body UpdatePersonalAccessTokenAccessRequest) (*Response, error) {
+	u := fmt.Sprintf("orgs/%v/personal-access-tokens/%v", org, patID)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, err
+	}
+
+	return s.client.Do(req, nil)
+}
+
+// ListFineGrainedPersonalAccessTokenRepositories lists the repositories that a fine-grained personal access token has access to.
+// Only GitHub Apps can call this API, using the `Personal access tokens` organization permissions (read).
+//
+// GitHub API docs: https://docs.github.com/rest/orgs/personal-access-tokens?apiVersion=2022-11-28#list-repositories-a-fine-grained-personal-access-token-has-access-to
+//
+//meta:operation GET /orgs/{org}/personal-access-tokens/{pat_id}/repositories
+func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRepositories(ctx context.Context, org string, patID int64, opts *ListOptions) ([]*Repository, *Response, error) {
+	u := fmt.Sprintf("orgs/%v/personal-access-tokens/%v/repositories", org, patID)
+
+	u, err := addOptions(u, opts)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var repos []*Repository
+	resp, err := s.client.Do(req, &repos)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return repos, resp, nil
+}
+
 // addListFineGrainedPATOptions adds the owner and token_id parameters to the URL query string with the correct format if they are set.
 //
 // GitHub API expects the owner parameter to be a list of strings in the `owner[]=...` format.

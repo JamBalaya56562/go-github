@@ -41926,6 +41926,30 @@ func (r *ReviewPersonalAccessTokenRequestOptions) GetReason() string {
 	return *r.Reason
 }
 
+// GetAction returns the Action field.
+func (r *ReviewPersonalAccessTokenRequestsRequest) GetAction() string {
+	if r == nil {
+		return ""
+	}
+	return r.Action
+}
+
+// GetPatRequestIDs returns the PatRequestIDs slice if it's non-nil, nil otherwise.
+func (r *ReviewPersonalAccessTokenRequestsRequest) GetPatRequestIDs() []int64 {
+	if r == nil || r.PatRequestIDs == nil {
+		return nil
+	}
+	return r.PatRequestIDs
+}
+
+// GetReason returns the Reason field if it's non-nil, zero value otherwise.
+func (r *ReviewPersonalAccessTokenRequestsRequest) GetReason() string {
+	if r == nil || r.Reason == nil {
+		return ""
+	}
+	return *r.Reason
+}
+
 // GetDescription returns the Description field if it's non-nil, zero value otherwise.
 func (r *Rule) GetDescription() string {
 	if r == nil || r.Description == nil {
@@ -49172,6 +49196,30 @@ func (u *UpdatePagesRequest) GetSource() *PagesSource {
 		return nil
 	}
 	return u.Source
+}
+
+// GetAction returns the Action field.
+func (u *UpdatePersonalAccessTokenAccessRequest) GetAction() string {
+	if u == nil {
+		return ""
+	}
+	return u.Action
+}
+
+// GetAction returns the Action field.
+func (u *UpdatePersonalAccessTokensAccessRequest) GetAction() string {
+	if u == nil {
+		return ""
+	}
+	return u.Action
+}
+
+// GetPatIDs returns the PatIDs slice if it's non-nil, nil otherwise.
+func (u *UpdatePersonalAccessTokensAccessRequest) GetPatIDs() []int64 {
+	if u == nil || u.PatIDs == nil {
+		return nil
+	}
+	return u.PatIDs
 }
 
 // GetEnforcement returns the Enforcement field if it's non-nil, zero value otherwise.

@@ -5392,6 +5392,70 @@ func (s *OrganizationsService) ListFailedOrgInvitationsIter(ctx context.Context,
 	}
 }
 
+// ListFineGrainedPersonalAccessTokenRepositoriesIter returns an iterator that paginates through all results of ListFineGrainedPersonalAccessTokenRepositories.
+func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRepositoriesIter(ctx context.Context, org string, patID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
+	return func(yield func(*Repository, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListFineGrainedPersonalAccessTokenRepositories(ctx, org, patID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
+// ListFineGrainedPersonalAccessTokenRequestRepositoriesIter returns an iterator that paginates through all results of ListFineGrainedPersonalAccessTokenRequestRepositories.
+func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequestRepositoriesIter(ctx context.Context, org string, requestID int64, opts *ListOptions) iter.Seq2[*Repository, error] {
+	return func(yield func(*Repository, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListFineGrainedPersonalAccessTokenRequestRepositories(ctx, org, requestID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
 // ListFineGrainedPersonalAccessTokenRequestsIter returns an iterator that paginates through all results of ListFineGrainedPersonalAccessTokenRequests.
 func (s *OrganizationsService) ListFineGrainedPersonalAccessTokenRequestsIter(ctx context.Context, org string, opts *ListFineGrainedPATOptions) iter.Seq2[*FineGrainedPersonalAccessTokenRequest, error] {
 	return func(yield func(*FineGrainedPersonalAccessTokenRequest, error) bool) {
