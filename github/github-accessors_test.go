@@ -20321,6 +20321,55 @@ func TestDependabotAlertEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 }
 
+func TestDependabotMultiEcosystemGroupUpdate_GetJobs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*DependabotUpdateJob{}
+	d := &DependabotMultiEcosystemGroupUpdate{Jobs: zeroValue}
+	d.GetJobs()
+	d = &DependabotMultiEcosystemGroupUpdate{}
+	d.GetJobs()
+	d = nil
+	d.GetJobs()
+}
+
+func TestDependabotMultiEcosystemGroupUpdate_GetMultiEcosystemGroup(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotMultiEcosystemGroupUpdate{}
+	d.GetMultiEcosystemGroup()
+	d = nil
+	d.GetMultiEcosystemGroup()
+}
+
+func TestDependabotRunnerSettings_GetRunnerGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependabotRunnerSettings{RunnerGroup: &zeroValue}
+	d.GetRunnerGroup()
+	d = &DependabotRunnerSettings{}
+	d.GetRunnerGroup()
+	d = nil
+	d.GetRunnerGroup()
+}
+
+func TestDependabotRunnerSettings_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	d := &DependabotRunnerSettings{RunnerLabels: zeroValue}
+	d.GetRunnerLabels()
+	d = &DependabotRunnerSettings{}
+	d.GetRunnerLabels()
+	d = nil
+	d.GetRunnerLabels()
+}
+
+func TestDependabotRunnerSettings_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotRunnerSettings{}
+	d.GetRunnerType()
+	d = nil
+	d.GetRunnerType()
+}
+
 func TestDependabotSecurityAdvisory_GetClassification(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -20497,6 +20546,136 @@ func TestDependabotSecurityUpdates_GetStatus(tt *testing.T) {
 	d.GetStatus()
 	d = nil
 	d.GetStatus()
+}
+
+func TestDependabotUpdateJob_GetDirectories(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	d := &DependabotUpdateJob{Directories: zeroValue}
+	d.GetDirectories()
+	d = &DependabotUpdateJob{}
+	d.GetDirectories()
+	d = nil
+	d.GetDirectories()
+}
+
+func TestDependabotUpdateJob_GetErrors(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*DependabotUpdateJobError{}
+	d := &DependabotUpdateJob{Errors: zeroValue}
+	d.GetErrors()
+	d = &DependabotUpdateJob{}
+	d.GetErrors()
+	d = nil
+	d.GetErrors()
+}
+
+func TestDependabotUpdateJob_GetFinishedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	d := &DependabotUpdateJob{FinishedAt: &zeroValue}
+	d.GetFinishedAt()
+	d = &DependabotUpdateJob{}
+	d.GetFinishedAt()
+	d = nil
+	d.GetFinishedAt()
+}
+
+func TestDependabotUpdateJob_GetHTMLURL(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJob{}
+	d.GetHTMLURL()
+	d = nil
+	d.GetHTMLURL()
+}
+
+func TestDependabotUpdateJob_GetJobID(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJob{}
+	d.GetJobID()
+	d = nil
+	d.GetJobID()
+}
+
+func TestDependabotUpdateJob_GetMultiEcosystemGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependabotUpdateJob{MultiEcosystemGroup: &zeroValue}
+	d.GetMultiEcosystemGroup()
+	d = &DependabotUpdateJob{}
+	d.GetMultiEcosystemGroup()
+	d = nil
+	d.GetMultiEcosystemGroup()
+}
+
+func TestDependabotUpdateJob_GetPackageEcosystem(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependabotUpdateJob{PackageEcosystem: &zeroValue}
+	d.GetPackageEcosystem()
+	d = &DependabotUpdateJob{}
+	d.GetPackageEcosystem()
+	d = nil
+	d.GetPackageEcosystem()
+}
+
+func TestDependabotUpdateJob_GetPullRequests(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int{}
+	d := &DependabotUpdateJob{PullRequests: zeroValue}
+	d.GetPullRequests()
+	d = &DependabotUpdateJob{}
+	d.GetPullRequests()
+	d = nil
+	d.GetPullRequests()
+}
+
+func TestDependabotUpdateJob_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJob{}
+	d.GetStatus()
+	d = nil
+	d.GetStatus()
+}
+
+func TestDependabotUpdateJob_GetTargetBranch(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJob{}
+	d.GetTargetBranch()
+	d = nil
+	d.GetTargetBranch()
+}
+
+func TestDependabotUpdateJob_GetTrigger(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJob{}
+	d.GetTrigger()
+	d = nil
+	d.GetTrigger()
+}
+
+func TestDependabotUpdateJob_GetUpdateConfigID(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJob{}
+	d.GetUpdateConfigID()
+	d = nil
+	d.GetUpdateConfigID()
+}
+
+func TestDependabotUpdateJobError_GetMessage(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJobError{}
+	d.GetMessage()
+	d = nil
+	d.GetMessage()
+}
+
+func TestDependabotUpdateJobError_GetType(tt *testing.T) {
+	tt.Parallel()
+	d := &DependabotUpdateJobError{}
+	d.GetType()
+	d = nil
+	d.GetType()
 }
 
 func TestDependency_GetManifestPath(tt *testing.T) {
@@ -56559,6 +56738,36 @@ func TestSetCopilotCustomAgentsSourceRequest_GetOrganizationID(tt *testing.T) {
 	s.GetOrganizationID()
 }
 
+func TestSetDependabotRunnerSettingsRequest_GetRunnerGroup(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SetDependabotRunnerSettingsRequest{RunnerGroup: &zeroValue}
+	s.GetRunnerGroup()
+	s = &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerGroup()
+	s = nil
+	s.GetRunnerGroup()
+}
+
+func TestSetDependabotRunnerSettingsRequest_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	s := &SetDependabotRunnerSettingsRequest{RunnerLabels: zeroValue}
+	s.GetRunnerLabels()
+	s = &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerLabels()
+	s = nil
+	s.GetRunnerLabels()
+}
+
+func TestSetDependabotRunnerSettingsRequest_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	s := &SetDependabotRunnerSettingsRequest{}
+	s.GetRunnerType()
+	s = nil
+	s.GetRunnerType()
+}
+
 func TestSetMaintenanceStatusRequest_GetEnabled(tt *testing.T) {
 	tt.Parallel()
 	s := &SetMaintenanceStatusRequest{}
@@ -59541,6 +59750,33 @@ func TestTreeEntry_GetURL(tt *testing.T) {
 	t.GetURL()
 	t = nil
 	t.GetURL()
+}
+
+func TestTriggerDependabotUpdateRequest_GetDirectory(tt *testing.T) {
+	tt.Parallel()
+	t := &TriggerDependabotUpdateRequest{}
+	t.GetDirectory()
+	t = nil
+	t.GetDirectory()
+}
+
+func TestTriggerDependabotUpdateRequest_GetPackageEcosystem(tt *testing.T) {
+	tt.Parallel()
+	t := &TriggerDependabotUpdateRequest{}
+	t.GetPackageEcosystem()
+	t = nil
+	t.GetPackageEcosystem()
+}
+
+func TestTriggerDependabotUpdateRequest_GetTargetBranch(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	t := &TriggerDependabotUpdateRequest{TargetBranch: &zeroValue}
+	t.GetTargetBranch()
+	t = &TriggerDependabotUpdateRequest{}
+	t.GetTargetBranch()
+	t = nil
+	t.GetTargetBranch()
 }
 
 func TestUnsuspendUserRequest_GetReason(tt *testing.T) {
