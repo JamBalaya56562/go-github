@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -1137,6 +1138,378 @@ func TestGetGlobalSecurityAdvisories(t *testing.T) {
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.SecurityAdvisories.GetGlobalSecurityAdvisories(ctx, "e")
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisory(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateRepositorySecurityAdvisoryRequest{
+		Summary:     "s",
+		Description: "d",
+		Vulnerabilities: []*RepoAdvisoryVulnerabilityRequest{{
+			Package:                RepoAdvisoryPackageRequest{Ecosystem: "npm", Name: new("p")},
+			VulnerableVersionRange: new("< 1.0.0"),
+			PatchedVersions:        new("1.0.0"),
+			VulnerableFunctions:    []string{"f"},
+		}},
+		CWEIDs:           []string{"CWE-79"},
+		Credits:          []*RepoAdvisoryCreditRequest{{Login: "l", Type: "finder"}},
+		Severity:         new("high"),
+		StartPrivateFork: new(true),
+	}
+
+	mux.HandleFunc("/repos/o/r/security-advisories", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"summary":"s","description":"d","vulnerabilities":[{"package":{"ecosystem":"npm","name":"p"},"vulnerable_version_range":"< 1.0.0","patched_versions":"1.0.0","vulnerable_functions":["f"]}],"cwe_ids":["CWE-79"],"credits":[{"login":"l","type":"finder"}],"severity":"high","start_private_fork":true}`)
+		fmt.Fprint(w, `{"ghsa_id":"GHSA-1","summary":"s","state":"draft"}`)
+	})
+
+	ctx := t.Context()
+	advisory, _, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisory(ctx, "o", "r", input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisory returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{GHSAID: new("GHSA-1"), Summary: new("s"), State: new("draft")}
+	if diff := cmp.Diff(want, advisory); diff != "" {
+		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisory mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreateRepositorySecurityAdvisory"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.CreateRepositorySecurityAdvisory(ctx, "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisory(ctx, "o", "r", input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_CreatePrivateVulnerabilityReport(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreatePrivateVulnerabilityReportRequest{
+		Summary:     "s",
+		Description: "d",
+		Vulnerabilities: []*RepoAdvisoryVulnerabilityRequest{{
+			Package:                RepoAdvisoryPackageRequest{Ecosystem: "npm", Name: new("p")},
+			VulnerableVersionRange: new("< 1.0.0"),
+			PatchedVersions:        new("1.0.0"),
+			VulnerableFunctions:    []string{"f"},
+		}},
+		CVSSVectorString: new("CVSS:3.1/AV:N"),
+	}
+
+	mux.HandleFunc("/repos/o/r/security-advisories/reports", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"summary":"s","description":"d","vulnerabilities":[{"package":{"ecosystem":"npm","name":"p"},"vulnerable_version_range":"< 1.0.0","patched_versions":"1.0.0","vulnerable_functions":["f"]}],"cvss_vector_string":"CVSS:3.1/AV:N"}`)
+		fmt.Fprint(w, `{"ghsa_id":"GHSA-1","summary":"s","state":"draft"}`)
+	})
+
+	ctx := t.Context()
+	advisory, _, err := client.SecurityAdvisories.CreatePrivateVulnerabilityReport(ctx, "o", "r", input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.CreatePrivateVulnerabilityReport returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{GHSAID: new("GHSA-1"), Summary: new("s"), State: new("draft")}
+	if diff := cmp.Diff(want, advisory); diff != "" {
+		t.Errorf("SecurityAdvisories.CreatePrivateVulnerabilityReport mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreatePrivateVulnerabilityReport"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.CreatePrivateVulnerabilityReport(ctx, "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.CreatePrivateVulnerabilityReport(ctx, "o", "r", input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisory(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"ghsa_id":"GHSA-1","summary":"s","state":"draft"}`)
+	})
+
+	ctx := t.Context()
+	advisory, _, err := client.SecurityAdvisories.GetRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-1")
+	if err != nil {
+		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisory returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{GHSAID: new("GHSA-1"), Summary: new("s"), State: new("draft")}
+	if diff := cmp.Diff(want, advisory); diff != "" {
+		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisory mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "GetRepositorySecurityAdvisory"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.GetRepositorySecurityAdvisory(ctx, "\n", "\n", "\n")
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.GetRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-1")
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisory(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := UpdateRepositorySecurityAdvisoryRequest{
+		Severity:           new("low"),
+		State:              new("published"),
+		CWEIDs:             []string{},
+		CollaboratingUsers: []string{"u"},
+	}
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PATCH")
+		testJSONBodyRaw(t, r, `{"cwe_ids":[],"severity":"low","state":"published","collaborating_users":["u"]}`)
+		fmt.Fprint(w, `{"ghsa_id":"GHSA-1","summary":"s","state":"draft"}`)
+	})
+
+	ctx := t.Context()
+	advisory, _, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-1", input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisory returned error: %v", err)
+	}
+
+	want := &SecurityAdvisory{GHSAID: new("GHSA-1"), Summary: new("s"), State: new("draft")}
+	if diff := cmp.Diff(want, advisory); diff != "" {
+		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisory mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "UpdateRepositorySecurityAdvisory"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.UpdateRepositorySecurityAdvisory(ctx, "\n", "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisory(ctx, "o", "r", "GHSA-1", input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_ListRepositorySecurityAdvisoryComments(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1/comments", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		testFormValues(t, r, values{"since": "2024-10-01T00:00:00Z", "page": "2"})
+		fmt.Fprint(w, `[{"id":7,"node_id":"n","url":"u","html_url":"h","advisory_url":"a","body":"b","user":{"id":1},"created_at":"2024-10-23T16:29:47Z","updated_at":"2024-10-23T16:29:47Z","author_association":"OWNER"}]`)
+	})
+
+	ctx := t.Context()
+	opts := &ListRepositorySecurityAdvisoryCommentsOptions{
+		Since:       new(time.Date(2024, time.October, 1, 0, 0, 0, 0, time.UTC)),
+		ListOptions: ListOptions{Page: 2},
+	}
+	comments, _, err := client.SecurityAdvisories.ListRepositorySecurityAdvisoryComments(ctx, "o", "r", "GHSA-1", opts)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.ListRepositorySecurityAdvisoryComments returned error: %v", err)
+	}
+
+	want := []*RepoAdvisoryComment{{
+		ID:                7,
+		NodeID:            "n",
+		URL:               "u",
+		HTMLURL:           "h",
+		AdvisoryURL:       "a",
+		Body:              "b",
+		User:              &User{ID: new(int64(1))},
+		CreatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		UpdatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		AuthorAssociation: "OWNER",
+	}}
+	if diff := cmp.Diff(want, comments); diff != "" {
+		t.Errorf("SecurityAdvisories.ListRepositorySecurityAdvisoryComments mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "ListRepositorySecurityAdvisoryComments"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.ListRepositorySecurityAdvisoryComments(ctx, "\n", "\n", "\n", opts)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.ListRepositorySecurityAdvisoryComments(ctx, "o", "r", "GHSA-1", opts)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_CreateRepositorySecurityAdvisoryComment(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := RepoAdvisoryCommentRequest{Body: "b"}
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1/comments", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"body":"b"}`)
+		fmt.Fprint(w, `{"id":7,"node_id":"n","url":"u","html_url":"h","advisory_url":"a","body":"b","user":{"id":1},"created_at":"2024-10-23T16:29:47Z","updated_at":"2024-10-23T16:29:47Z","author_association":"OWNER"}`)
+	})
+
+	ctx := t.Context()
+	comment, _, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1", input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisoryComment returned error: %v", err)
+	}
+
+	want := &RepoAdvisoryComment{
+		ID:                7,
+		NodeID:            "n",
+		URL:               "u",
+		HTMLURL:           "h",
+		AdvisoryURL:       "a",
+		Body:              "b",
+		User:              &User{ID: new(int64(1))},
+		CreatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		UpdatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		AuthorAssociation: "OWNER",
+	}
+	if diff := cmp.Diff(want, comment); diff != "" {
+		t.Errorf("SecurityAdvisories.CreateRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreateRepositorySecurityAdvisoryComment"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.CreateRepositorySecurityAdvisoryComment(ctx, "\n", "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.CreateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1", input)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_GetRepositorySecurityAdvisoryComment(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1/comments/7", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "GET")
+		fmt.Fprint(w, `{"id":7,"node_id":"n","url":"u","html_url":"h","advisory_url":"a","body":"b","user":{"id":1},"created_at":"2024-10-23T16:29:47Z","updated_at":"2024-10-23T16:29:47Z","author_association":"OWNER"}`)
+	})
+
+	ctx := t.Context()
+	comment, _, err := client.SecurityAdvisories.GetRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1", 7)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisoryComment returned error: %v", err)
+	}
+
+	want := &RepoAdvisoryComment{
+		ID:                7,
+		NodeID:            "n",
+		URL:               "u",
+		HTMLURL:           "h",
+		AdvisoryURL:       "a",
+		Body:              "b",
+		User:              &User{ID: new(int64(1))},
+		CreatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		UpdatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		AuthorAssociation: "OWNER",
+	}
+	if diff := cmp.Diff(want, comment); diff != "" {
+		t.Errorf("SecurityAdvisories.GetRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "GetRepositorySecurityAdvisoryComment"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.GetRepositorySecurityAdvisoryComment(ctx, "\n", "\n", "\n", 7)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.GetRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1", 7)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestSecurityAdvisoriesService_UpdateRepositorySecurityAdvisoryComment(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := RepoAdvisoryCommentRequest{Body: "b"}
+
+	mux.HandleFunc("/repos/o/r/security-advisories/GHSA-1/comments/7", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "PATCH")
+		testJSONBodyRaw(t, r, `{"body":"b"}`)
+		fmt.Fprint(w, `{"id":7,"node_id":"n","url":"u","html_url":"h","advisory_url":"a","body":"b","user":{"id":1},"created_at":"2024-10-23T16:29:47Z","updated_at":"2024-10-23T16:29:47Z","author_association":"OWNER"}`)
+	})
+
+	ctx := t.Context()
+	comment, _, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1", 7, input)
+	if err != nil {
+		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment returned error: %v", err)
+	}
+
+	want := &RepoAdvisoryComment{
+		ID:                7,
+		NodeID:            "n",
+		URL:               "u",
+		HTMLURL:           "h",
+		AdvisoryURL:       "a",
+		Body:              "b",
+		User:              &User{ID: new(int64(1))},
+		CreatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		UpdatedAt:         Timestamp{time.Date(2024, time.October, 23, 16, 29, 47, 0, time.UTC)},
+		AuthorAssociation: "OWNER",
+	}
+	if diff := cmp.Diff(want, comment); diff != "" {
+		t.Errorf("SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "UpdateRepositorySecurityAdvisoryComment"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment(ctx, "\n", "\n", "\n", 7, input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.SecurityAdvisories.UpdateRepositorySecurityAdvisoryComment(ctx, "o", "r", "GHSA-1", 7, input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}

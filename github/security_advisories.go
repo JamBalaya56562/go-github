@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 )
 
 // SecurityAdvisoriesService handles communication with the security advisories
@@ -126,6 +127,122 @@ type GlobalSecurityVulnerability struct {
 type Credit struct {
 	User *User   `json:"user,omitempty"`
 	Type *string `json:"type,omitempty"`
+}
+
+// RepoAdvisoryPackageRequest represents the affected package of a [RepoAdvisoryVulnerabilityRequest].
+type RepoAdvisoryPackageRequest struct {
+	// Ecosystem is the package's language or package management ecosystem.
+	// Possible values are: rubygems, npm, pip, maven, nuget, composer, go, rust, erlang, actions, pub, other, swift.
+	Ecosystem string `json:"ecosystem"`
+	// Name is the unique package name within its ecosystem.
+	Name *string `json:"name,omitempty"`
+}
+
+// RepoAdvisoryVulnerabilityRequest represents a product affected by the vulnerability
+// in a request to create, update or report a repository security advisory.
+type RepoAdvisoryVulnerabilityRequest struct {
+	Package RepoAdvisoryPackageRequest `json:"package"`
+	// VulnerableVersionRange is the range of the package versions affected by the vulnerability.
+	VulnerableVersionRange *string `json:"vulnerable_version_range,omitempty"`
+	// PatchedVersions is the package version(s) that resolve the vulnerability.
+	PatchedVersions *string `json:"patched_versions,omitempty"`
+	// VulnerableFunctions are the functions in the package that are affected.
+	VulnerableFunctions []string `json:"vulnerable_functions,omitzero"`
+}
+
+// RepoAdvisoryCreditRequest represents a user receiving credit
+// in a request to create or update a repository security advisory.
+type RepoAdvisoryCreditRequest struct {
+	Login string `json:"login"`
+	// Type is the type of credit the user is receiving. Possible values are: analyst, finder, reporter,
+	// coordinator, remediation_developer, remediation_reviewer, remediation_verifier, tool, sponsor, other.
+	Type string `json:"type"`
+}
+
+// CreateRepositorySecurityAdvisoryRequest represents a request to create a repository security advisory.
+type CreateRepositorySecurityAdvisoryRequest struct {
+	Summary         string                              `json:"summary"`
+	Description     string                              `json:"description"`
+	Vulnerabilities []*RepoAdvisoryVulnerabilityRequest `json:"vulnerabilities"`
+	CVEID           *string                             `json:"cve_id,omitempty"`
+	CWEIDs          []string                            `json:"cwe_ids,omitzero"`
+	Credits         []*RepoAdvisoryCreditRequest        `json:"credits,omitzero"`
+	// Severity is the severity of the advisory. Possible values are: critical, high, medium, low.
+	// You must choose between setting this field or CVSSVectorString.
+	Severity *string `json:"severity,omitempty"`
+	// CVSSVectorString is the CVSS vector that calculates the severity of the advisory.
+	// You must choose between setting this field or Severity.
+	CVSSVectorString *string `json:"cvss_vector_string,omitempty"`
+	// StartPrivateFork is whether to create a temporary private fork of the repository to collaborate on a fix.
+	StartPrivateFork *bool `json:"start_private_fork,omitempty"`
+}
+
+// UpdateRepositorySecurityAdvisoryRequest represents a request to update a repository security advisory.
+type UpdateRepositorySecurityAdvisoryRequest struct {
+	Summary         *string                             `json:"summary,omitempty"`
+	Description     *string                             `json:"description,omitempty"`
+	Vulnerabilities []*RepoAdvisoryVulnerabilityRequest `json:"vulnerabilities,omitzero"`
+	CVEID           *string                             `json:"cve_id,omitempty"`
+	CWEIDs          []string                            `json:"cwe_ids,omitzero"`
+	Credits         []*RepoAdvisoryCreditRequest        `json:"credits,omitzero"`
+	// Severity is the severity of the advisory. Possible values are: critical, high, medium, low.
+	// You must choose between setting this field or CVSSVectorString.
+	Severity *string `json:"severity,omitempty"`
+	// CVSSVectorString is the CVSS vector that calculates the severity of the advisory.
+	// You must choose between setting this field or Severity.
+	CVSSVectorString *string `json:"cvss_vector_string,omitempty"`
+	// State is the state of the advisory. Possible values are: published, closed, draft.
+	State *string `json:"state,omitempty"`
+	// CollaboratingUsers are the usernames that have write access to the advisory.
+	CollaboratingUsers []string `json:"collaborating_users,omitzero"`
+	// CollaboratingTeams are the team slugs that have write access to the advisory.
+	CollaboratingTeams []string `json:"collaborating_teams,omitzero"`
+}
+
+// CreatePrivateVulnerabilityReportRequest represents a request to privately report a security vulnerability.
+type CreatePrivateVulnerabilityReportRequest struct {
+	Summary         string                              `json:"summary"`
+	Description     string                              `json:"description"`
+	Vulnerabilities []*RepoAdvisoryVulnerabilityRequest `json:"vulnerabilities,omitzero"`
+	CWEIDs          []string                            `json:"cwe_ids,omitzero"`
+	// Severity is the severity of the advisory. Possible values are: critical, high, medium, low.
+	// You must choose between setting this field or CVSSVectorString.
+	Severity *string `json:"severity,omitempty"`
+	// CVSSVectorString is the CVSS vector that calculates the severity of the advisory.
+	// You must choose between setting this field or Severity.
+	CVSSVectorString *string `json:"cvss_vector_string,omitempty"`
+	// StartPrivateFork is whether to create a temporary private fork of the repository to collaborate on a fix.
+	// It is ignored if you are not permitted to create one.
+	StartPrivateFork *bool `json:"start_private_fork,omitempty"`
+}
+
+// RepoAdvisoryComment represents a comment on a repository security advisory.
+type RepoAdvisoryComment struct {
+	ID          int64     `json:"id"`
+	NodeID      string    `json:"node_id"`
+	URL         string    `json:"url"`
+	HTMLURL     string    `json:"html_url"`
+	AdvisoryURL string    `json:"advisory_url"`
+	Body        string    `json:"body"`
+	User        *User     `json:"user,omitempty"`
+	CreatedAt   Timestamp `json:"created_at"`
+	UpdatedAt   Timestamp `json:"updated_at"`
+	// AuthorAssociation is the comment author's relationship to the repository.
+	// Possible values are: COLLABORATOR, CONTRIBUTOR, FIRST_TIMER, FIRST_TIME_CONTRIBUTOR, MANNEQUIN, MEMBER, NONE, OWNER.
+	AuthorAssociation string `json:"author_association"`
+}
+
+// RepoAdvisoryCommentRequest represents a request to create or update a comment on a repository security advisory.
+type RepoAdvisoryCommentRequest struct {
+	Body string `json:"body"`
+}
+
+// ListRepositorySecurityAdvisoryCommentsOptions specifies the optional parameters to list the comments on a repository security advisory.
+type ListRepositorySecurityAdvisoryCommentsOptions struct {
+	// Since only shows comments that were last updated after the given time.
+	Since *time.Time `url:"since,omitempty"`
+
+	ListOptions
 }
 
 // RequestCVE requests a Common Vulnerabilities and Exposures (CVE) for a repository security advisory.
@@ -281,4 +398,191 @@ func (s *SecurityAdvisoriesService) GetGlobalSecurityAdvisories(ctx context.Cont
 	}
 
 	return advisory, resp, nil
+}
+
+// CreateRepositorySecurityAdvisory creates a repository security advisory.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#create-a-repository-security-advisory
+//
+//meta:operation POST /repos/{owner}/{repo}/security-advisories
+func (s *SecurityAdvisoriesService) CreateRepositorySecurityAdvisory(ctx context.Context, owner, repo string, body CreateRepositorySecurityAdvisoryRequest) (*SecurityAdvisory, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories", owner, repo)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var advisory *SecurityAdvisory
+	resp, err := s.client.Do(req, &advisory)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return advisory, resp, nil
+}
+
+// CreatePrivateVulnerabilityReport privately reports a security vulnerability to the maintainers of the repository.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#privately-report-a-security-vulnerability
+//
+//meta:operation POST /repos/{owner}/{repo}/security-advisories/reports
+func (s *SecurityAdvisoriesService) CreatePrivateVulnerabilityReport(ctx context.Context, owner, repo string, body CreatePrivateVulnerabilityReportRequest) (*SecurityAdvisory, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories/reports", owner, repo)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var advisory *SecurityAdvisory
+	resp, err := s.client.Do(req, &advisory)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return advisory, resp, nil
+}
+
+// GetRepositorySecurityAdvisory gets a repository security advisory.
+// The ghsaID is the GitHub Security Advisory identifier of the advisory.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#get-a-repository-security-advisory
+//
+//meta:operation GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}
+func (s *SecurityAdvisoriesService) GetRepositorySecurityAdvisory(ctx context.Context, owner, repo, ghsaID string) (*SecurityAdvisory, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v", owner, repo, ghsaID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var advisory *SecurityAdvisory
+	resp, err := s.client.Do(req, &advisory)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return advisory, resp, nil
+}
+
+// UpdateRepositorySecurityAdvisory updates a repository security advisory.
+// The ghsaID is the GitHub Security Advisory identifier of the advisory.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#update-a-repository-security-advisory
+//
+//meta:operation PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id}
+func (s *SecurityAdvisoriesService) UpdateRepositorySecurityAdvisory(ctx context.Context, owner, repo, ghsaID string, body UpdateRepositorySecurityAdvisoryRequest) (*SecurityAdvisory, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v", owner, repo, ghsaID)
+
+	req, err := s.client.NewRequest(ctx, "PATCH", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var advisory *SecurityAdvisory
+	resp, err := s.client.Do(req, &advisory)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return advisory, resp, nil
+}
+
+// ListRepositorySecurityAdvisoryComments lists the comments on a repository security advisory.
+// The ghsaID is the GitHub Security Advisory identifier of the advisory.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#list-repository-security-advisory-comments
+//
+//meta:operation GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments
+func (s *SecurityAdvisoriesService) ListRepositorySecurityAdvisoryComments(ctx context.Context, owner, repo, ghsaID string, opts *ListRepositorySecurityAdvisoryCommentsOptions) ([]*RepoAdvisoryComment, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments", owner, repo, ghsaID)
+
+	u, err := addOptions(u, opts)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var comments []*RepoAdvisoryComment
+	resp, err := s.client.Do(req, &comments)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return comments, resp, nil
+}
+
+// CreateRepositorySecurityAdvisoryComment creates a comment on a repository security advisory.
+// The ghsaID is the GitHub Security Advisory identifier of the advisory.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#create-a-repository-advisory-comment
+//
+//meta:operation POST /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments
+func (s *SecurityAdvisoriesService) CreateRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, body RepoAdvisoryCommentRequest) (*RepoAdvisoryComment, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments", owner, repo, ghsaID)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var comment *RepoAdvisoryComment
+	resp, err := s.client.Do(req, &comment)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return comment, resp, nil
+}
+
+// GetRepositorySecurityAdvisoryComment gets a comment on a repository security advisory.
+// The ghsaID is the GitHub Security Advisory identifier of the advisory.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#get-a-repository-advisory-comment
+//
+//meta:operation GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}
+func (s *SecurityAdvisoriesService) GetRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, commentID int64) (*RepoAdvisoryComment, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments/%v", owner, repo, ghsaID, commentID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var comment *RepoAdvisoryComment
+	resp, err := s.client.Do(req, &comment)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return comment, resp, nil
+}
+
+// UpdateRepositorySecurityAdvisoryComment updates a comment on a repository security advisory.
+// The ghsaID is the GitHub Security Advisory identifier of the advisory.
+//
+// GitHub API docs: https://docs.github.com/rest/security-advisories/repository-advisories?apiVersion=2022-11-28#update-a-repository-advisory-comment
+//
+//meta:operation PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}
+func (s *SecurityAdvisoriesService) UpdateRepositorySecurityAdvisoryComment(ctx context.Context, owner, repo, ghsaID string, commentID int64, body RepoAdvisoryCommentRequest) (*RepoAdvisoryComment, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/security-advisories/%v/comments/%v", owner, repo, ghsaID, commentID)
+
+	req, err := s.client.NewRequest(ctx, "PATCH", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var comment *RepoAdvisoryComment
+	resp, err := s.client.Do(req, &comment)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return comment, resp, nil
 }

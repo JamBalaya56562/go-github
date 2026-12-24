@@ -17853,6 +17853,77 @@ func TestCreateOrgInvitationRequest_GetTeamIDs(tt *testing.T) {
 	c.GetTeamIDs()
 }
 
+func TestCreatePrivateVulnerabilityReportRequest_GetCVSSVectorString(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePrivateVulnerabilityReportRequest{CVSSVectorString: &zeroValue}
+	c.GetCVSSVectorString()
+	c = &CreatePrivateVulnerabilityReportRequest{}
+	c.GetCVSSVectorString()
+	c = nil
+	c.GetCVSSVectorString()
+}
+
+func TestCreatePrivateVulnerabilityReportRequest_GetCWEIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreatePrivateVulnerabilityReportRequest{CWEIDs: zeroValue}
+	c.GetCWEIDs()
+	c = &CreatePrivateVulnerabilityReportRequest{}
+	c.GetCWEIDs()
+	c = nil
+	c.GetCWEIDs()
+}
+
+func TestCreatePrivateVulnerabilityReportRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	c := &CreatePrivateVulnerabilityReportRequest{}
+	c.GetDescription()
+	c = nil
+	c.GetDescription()
+}
+
+func TestCreatePrivateVulnerabilityReportRequest_GetSeverity(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreatePrivateVulnerabilityReportRequest{Severity: &zeroValue}
+	c.GetSeverity()
+	c = &CreatePrivateVulnerabilityReportRequest{}
+	c.GetSeverity()
+	c = nil
+	c.GetSeverity()
+}
+
+func TestCreatePrivateVulnerabilityReportRequest_GetStartPrivateFork(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	c := &CreatePrivateVulnerabilityReportRequest{StartPrivateFork: &zeroValue}
+	c.GetStartPrivateFork()
+	c = &CreatePrivateVulnerabilityReportRequest{}
+	c.GetStartPrivateFork()
+	c = nil
+	c.GetStartPrivateFork()
+}
+
+func TestCreatePrivateVulnerabilityReportRequest_GetSummary(tt *testing.T) {
+	tt.Parallel()
+	c := &CreatePrivateVulnerabilityReportRequest{}
+	c.GetSummary()
+	c = nil
+	c.GetSummary()
+}
+
+func TestCreatePrivateVulnerabilityReportRequest_GetVulnerabilities(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RepoAdvisoryVulnerabilityRequest{}
+	c := &CreatePrivateVulnerabilityReportRequest{Vulnerabilities: zeroValue}
+	c.GetVulnerabilities()
+	c = &CreatePrivateVulnerabilityReportRequest{}
+	c.GetVulnerabilities()
+	c = nil
+	c.GetVulnerabilities()
+}
+
 func TestCreateProjectV2DraftItemRequest_GetBody(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -18549,6 +18620,99 @@ func TestCreateRepositoryRequest_GetVisibility(tt *testing.T) {
 	c.GetVisibility()
 	c = nil
 	c.GetVisibility()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetCredits(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RepoAdvisoryCreditRequest{}
+	c := &CreateRepositorySecurityAdvisoryRequest{Credits: zeroValue}
+	c.GetCredits()
+	c = &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetCredits()
+	c = nil
+	c.GetCredits()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetCVEID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateRepositorySecurityAdvisoryRequest{CVEID: &zeroValue}
+	c.GetCVEID()
+	c = &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetCVEID()
+	c = nil
+	c.GetCVEID()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetCVSSVectorString(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateRepositorySecurityAdvisoryRequest{CVSSVectorString: &zeroValue}
+	c.GetCVSSVectorString()
+	c = &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetCVSSVectorString()
+	c = nil
+	c.GetCVSSVectorString()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetCWEIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateRepositorySecurityAdvisoryRequest{CWEIDs: zeroValue}
+	c.GetCWEIDs()
+	c = &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetCWEIDs()
+	c = nil
+	c.GetCWEIDs()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetDescription()
+	c = nil
+	c.GetDescription()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetSeverity(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CreateRepositorySecurityAdvisoryRequest{Severity: &zeroValue}
+	c.GetSeverity()
+	c = &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetSeverity()
+	c = nil
+	c.GetSeverity()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetStartPrivateFork(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	c := &CreateRepositorySecurityAdvisoryRequest{StartPrivateFork: &zeroValue}
+	c.GetStartPrivateFork()
+	c = &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetStartPrivateFork()
+	c = nil
+	c.GetStartPrivateFork()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetSummary(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetSummary()
+	c = nil
+	c.GetSummary()
+}
+
+func TestCreateRepositorySecurityAdvisoryRequest_GetVulnerabilities(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RepoAdvisoryVulnerabilityRequest{}
+	c := &CreateRepositorySecurityAdvisoryRequest{Vulnerabilities: zeroValue}
+	c.GetVulnerabilities()
+	c = &CreateRepositorySecurityAdvisoryRequest{}
+	c.GetVulnerabilities()
+	c = nil
+	c.GetVulnerabilities()
 }
 
 func TestCreateRunnerGroupRequest_GetAllowsPublicRepositories(tt *testing.T) {
@@ -33573,6 +33737,17 @@ func TestListRepositorySecurityAdvisoriesOptions_GetState(tt *testing.T) {
 	l.GetState()
 }
 
+func TestListRepositorySecurityAdvisoryCommentsOptions_GetSince(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	l := &ListRepositorySecurityAdvisoryCommentsOptions{Since: &zeroValue}
+	l.GetSince()
+	l = &ListRepositorySecurityAdvisoryCommentsOptions{}
+	l.GetSince()
+	l = nil
+	l.GetSince()
+}
+
 func TestListRuleSuitesOptions_GetActorName(tt *testing.T) {
 	tt.Parallel()
 	l := &ListRuleSuitesOptions{}
@@ -47168,6 +47343,94 @@ func TestRenameOrgResponse_GetURL(tt *testing.T) {
 	r.GetURL()
 }
 
+func TestRepoAdvisoryComment_GetAdvisoryURL(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetAdvisoryURL()
+	r = nil
+	r.GetAdvisoryURL()
+}
+
+func TestRepoAdvisoryComment_GetAuthorAssociation(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetAuthorAssociation()
+	r = nil
+	r.GetAuthorAssociation()
+}
+
+func TestRepoAdvisoryComment_GetBody(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetBody()
+	r = nil
+	r.GetBody()
+}
+
+func TestRepoAdvisoryComment_GetCreatedAt(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetCreatedAt()
+	r = nil
+	r.GetCreatedAt()
+}
+
+func TestRepoAdvisoryComment_GetHTMLURL(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetHTMLURL()
+	r = nil
+	r.GetHTMLURL()
+}
+
+func TestRepoAdvisoryComment_GetID(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetID()
+	r = nil
+	r.GetID()
+}
+
+func TestRepoAdvisoryComment_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetNodeID()
+	r = nil
+	r.GetNodeID()
+}
+
+func TestRepoAdvisoryComment_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetUpdatedAt()
+	r = nil
+	r.GetUpdatedAt()
+}
+
+func TestRepoAdvisoryComment_GetURL(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetURL()
+	r = nil
+	r.GetURL()
+}
+
+func TestRepoAdvisoryComment_GetUser(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryComment{}
+	r.GetUser()
+	r = nil
+	r.GetUser()
+}
+
+func TestRepoAdvisoryCommentRequest_GetBody(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryCommentRequest{}
+	r.GetBody()
+	r = nil
+	r.GetBody()
+}
+
 func TestRepoAdvisoryCredit_GetLogin(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -47218,6 +47481,82 @@ func TestRepoAdvisoryCreditDetailed_GetUser(tt *testing.T) {
 	r.GetUser()
 	r = nil
 	r.GetUser()
+}
+
+func TestRepoAdvisoryCreditRequest_GetLogin(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryCreditRequest{}
+	r.GetLogin()
+	r = nil
+	r.GetLogin()
+}
+
+func TestRepoAdvisoryCreditRequest_GetType(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryCreditRequest{}
+	r.GetType()
+	r = nil
+	r.GetType()
+}
+
+func TestRepoAdvisoryPackageRequest_GetEcosystem(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryPackageRequest{}
+	r.GetEcosystem()
+	r = nil
+	r.GetEcosystem()
+}
+
+func TestRepoAdvisoryPackageRequest_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepoAdvisoryPackageRequest{Name: &zeroValue}
+	r.GetName()
+	r = &RepoAdvisoryPackageRequest{}
+	r.GetName()
+	r = nil
+	r.GetName()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetPackage(tt *testing.T) {
+	tt.Parallel()
+	r := &RepoAdvisoryVulnerabilityRequest{}
+	r.GetPackage()
+	r = nil
+	r.GetPackage()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetPatchedVersions(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepoAdvisoryVulnerabilityRequest{PatchedVersions: &zeroValue}
+	r.GetPatchedVersions()
+	r = &RepoAdvisoryVulnerabilityRequest{}
+	r.GetPatchedVersions()
+	r = nil
+	r.GetPatchedVersions()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetVulnerableFunctions(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	r := &RepoAdvisoryVulnerabilityRequest{VulnerableFunctions: zeroValue}
+	r.GetVulnerableFunctions()
+	r = &RepoAdvisoryVulnerabilityRequest{}
+	r.GetVulnerableFunctions()
+	r = nil
+	r.GetVulnerableFunctions()
+}
+
+func TestRepoAdvisoryVulnerabilityRequest_GetVulnerableVersionRange(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RepoAdvisoryVulnerabilityRequest{VulnerableVersionRange: &zeroValue}
+	r.GetVulnerableVersionRange()
+	r = &RepoAdvisoryVulnerabilityRequest{}
+	r.GetVulnerableVersionRange()
+	r = nil
+	r.GetVulnerableVersionRange()
 }
 
 func TestRepoCustomPropertyValue_GetProperties(tt *testing.T) {
@@ -61915,6 +62254,127 @@ func TestUpdateRepositoryRequest_GetWebCommitSignoffRequired(tt *testing.T) {
 	u.GetWebCommitSignoffRequired()
 	u = nil
 	u.GetWebCommitSignoffRequired()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetCollaboratingTeams(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	u := &UpdateRepositorySecurityAdvisoryRequest{CollaboratingTeams: zeroValue}
+	u.GetCollaboratingTeams()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetCollaboratingTeams()
+	u = nil
+	u.GetCollaboratingTeams()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetCollaboratingUsers(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	u := &UpdateRepositorySecurityAdvisoryRequest{CollaboratingUsers: zeroValue}
+	u.GetCollaboratingUsers()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetCollaboratingUsers()
+	u = nil
+	u.GetCollaboratingUsers()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetCredits(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RepoAdvisoryCreditRequest{}
+	u := &UpdateRepositorySecurityAdvisoryRequest{Credits: zeroValue}
+	u.GetCredits()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetCredits()
+	u = nil
+	u.GetCredits()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetCVEID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositorySecurityAdvisoryRequest{CVEID: &zeroValue}
+	u.GetCVEID()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetCVEID()
+	u = nil
+	u.GetCVEID()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetCVSSVectorString(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositorySecurityAdvisoryRequest{CVSSVectorString: &zeroValue}
+	u.GetCVSSVectorString()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetCVSSVectorString()
+	u = nil
+	u.GetCVSSVectorString()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetCWEIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	u := &UpdateRepositorySecurityAdvisoryRequest{CWEIDs: zeroValue}
+	u.GetCWEIDs()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetCWEIDs()
+	u = nil
+	u.GetCWEIDs()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetDescription(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositorySecurityAdvisoryRequest{Description: &zeroValue}
+	u.GetDescription()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetDescription()
+	u = nil
+	u.GetDescription()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetSeverity(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositorySecurityAdvisoryRequest{Severity: &zeroValue}
+	u.GetSeverity()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetSeverity()
+	u = nil
+	u.GetSeverity()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetState(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositorySecurityAdvisoryRequest{State: &zeroValue}
+	u.GetState()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetState()
+	u = nil
+	u.GetState()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetSummary(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateRepositorySecurityAdvisoryRequest{Summary: &zeroValue}
+	u.GetSummary()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetSummary()
+	u = nil
+	u.GetSummary()
+}
+
+func TestUpdateRepositorySecurityAdvisoryRequest_GetVulnerabilities(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*RepoAdvisoryVulnerabilityRequest{}
+	u := &UpdateRepositorySecurityAdvisoryRequest{Vulnerabilities: zeroValue}
+	u.GetVulnerabilities()
+	u = &UpdateRepositorySecurityAdvisoryRequest{}
+	u.GetVulnerabilities()
+	u = nil
+	u.GetVulnerabilities()
 }
 
 func TestUpdateRequiredStatusChecksRequest_GetChecks(tt *testing.T) {
