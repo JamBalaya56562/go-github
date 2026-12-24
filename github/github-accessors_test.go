@@ -20321,6 +20321,28 @@ func TestDependabotAlertEvent_GetSender(tt *testing.T) {
 	d.GetSender()
 }
 
+func TestDependabotRepositoryAccess_GetAccessibleRepositories(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*Repository{}
+	d := &DependabotRepositoryAccess{AccessibleRepositories: zeroValue}
+	d.GetAccessibleRepositories()
+	d = &DependabotRepositoryAccess{}
+	d.GetAccessibleRepositories()
+	d = nil
+	d.GetAccessibleRepositories()
+}
+
+func TestDependabotRepositoryAccess_GetDefaultLevel(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	d := &DependabotRepositoryAccess{DefaultLevel: &zeroValue}
+	d.GetDefaultLevel()
+	d = &DependabotRepositoryAccess{}
+	d.GetDefaultLevel()
+	d = nil
+	d.GetDefaultLevel()
+}
+
 func TestDependabotSecurityAdvisory_GetClassification(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -56559,6 +56581,14 @@ func TestSetCopilotCustomAgentsSourceRequest_GetOrganizationID(tt *testing.T) {
 	s.GetOrganizationID()
 }
 
+func TestSetDependabotDefaultRepositoryAccessLevelRequest_GetDefaultLevel(tt *testing.T) {
+	tt.Parallel()
+	s := &SetDependabotDefaultRepositoryAccessLevelRequest{}
+	s.GetDefaultLevel()
+	s = nil
+	s.GetDefaultLevel()
+}
+
 func TestSetMaintenanceStatusRequest_GetEnabled(tt *testing.T) {
 	tt.Parallel()
 	s := &SetMaintenanceStatusRequest{}
@@ -60433,6 +60463,28 @@ func TestUpdateDependabotAlertRequest_GetState(tt *testing.T) {
 	u.GetState()
 	u = nil
 	u.GetState()
+}
+
+func TestUpdateDependabotRepositoryAccessRequest_GetRepositoryIDsToAdd(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	u := &UpdateDependabotRepositoryAccessRequest{RepositoryIDsToAdd: zeroValue}
+	u.GetRepositoryIDsToAdd()
+	u = &UpdateDependabotRepositoryAccessRequest{}
+	u.GetRepositoryIDsToAdd()
+	u = nil
+	u.GetRepositoryIDsToAdd()
+}
+
+func TestUpdateDependabotRepositoryAccessRequest_GetRepositoryIDsToRemove(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	u := &UpdateDependabotRepositoryAccessRequest{RepositoryIDsToRemove: zeroValue}
+	u.GetRepositoryIDsToRemove()
+	u = &UpdateDependabotRepositoryAccessRequest{}
+	u.GetRepositoryIDsToRemove()
+	u = nil
+	u.GetRepositoryIDsToRemove()
 }
 
 func TestUpdateDeploymentBranchPolicyRequest_GetName(tt *testing.T) {
