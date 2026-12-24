@@ -12333,6 +12333,52 @@ func TestCopilotCodeReviewRuleParameters_GetReviewOnPush(tt *testing.T) {
 	c.GetReviewOnPush()
 }
 
+func TestCopilotCodeReviewRunner_GetAllowRepositoryCustomization(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotCodeReviewRunner{}
+	c.GetAllowRepositoryCustomization()
+	c = nil
+	c.GetAllowRepositoryCustomization()
+}
+
+func TestCopilotCodeReviewRunner_GetConfiguredBy(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotCodeReviewRunner{}
+	c.GetConfiguredBy()
+	c = nil
+	c.GetConfiguredBy()
+}
+
+func TestCopilotCodeReviewRunner_GetRunnerGroupName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotCodeReviewRunner{RunnerGroupName: &zeroValue}
+	c.GetRunnerGroupName()
+	c = &CopilotCodeReviewRunner{}
+	c.GetRunnerGroupName()
+	c = nil
+	c.GetRunnerGroupName()
+}
+
+func TestCopilotCodeReviewRunner_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CopilotCodeReviewRunner{RunnerLabels: zeroValue}
+	c.GetRunnerLabels()
+	c = &CopilotCodeReviewRunner{}
+	c.GetRunnerLabels()
+	c = nil
+	c.GetRunnerLabels()
+}
+
+func TestCopilotCodeReviewRunner_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotCodeReviewRunner{}
+	c.GetRunnerType()
+	c = nil
+	c.GetRunnerType()
+}
+
 func TestCopilotCodingAgentPermissions_GetEnabledRepositories(tt *testing.T) {
 	tt.Parallel()
 	c := &CopilotCodingAgentPermissions{}
@@ -13101,6 +13147,17 @@ func TestCopilotDotcomPullRequestsRepository_GetTotalEngagedUsers(tt *testing.T)
 	c.GetTotalEngagedUsers()
 	c = nil
 	c.GetTotalEngagedUsers()
+}
+
+func TestCopilotEnterpriseCodeReviewPolicy_GetPolicyState(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotEnterpriseCodeReviewPolicy{PolicyState: &zeroValue}
+	c.GetPolicyState()
+	c = &CopilotEnterpriseCodeReviewPolicy{}
+	c.GetPolicyState()
+	c = nil
+	c.GetPolicyState()
 }
 
 func TestCopilotEnterpriseCustomAgents_GetCustomAgents(tt *testing.T) {
@@ -14275,6 +14332,60 @@ func TestCopilotMetricsThirdPartyAgent_GetUserInitiatedInteractionCount(tt *test
 	c.GetUserInitiatedInteractionCount()
 }
 
+func TestCopilotOrganizationCodeReviewPolicy_GetConfiguredState(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotOrganizationCodeReviewPolicy{ConfiguredState: &zeroValue}
+	c.GetConfiguredState()
+	c = &CopilotOrganizationCodeReviewPolicy{}
+	c.GetConfiguredState()
+	c = nil
+	c.GetConfiguredState()
+}
+
+func TestCopilotOrganizationCodeReviewPolicy_GetEditable(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationCodeReviewPolicy{}
+	c.GetEditable()
+	c = nil
+	c.GetEditable()
+}
+
+func TestCopilotOrganizationCodeReviewPolicy_GetEffectiveState(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationCodeReviewPolicy{}
+	c.GetEffectiveState()
+	c = nil
+	c.GetEffectiveState()
+}
+
+func TestCopilotOrganizationCodeReviewPolicy_GetManagedBy(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationCodeReviewPolicy{}
+	c.GetManagedBy()
+	c = nil
+	c.GetManagedBy()
+}
+
+func TestCopilotOrganizationCodeReviewSettings_GetAvailableReviewEfforts(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CopilotOrganizationCodeReviewSettings{AvailableReviewEfforts: zeroValue}
+	c.GetAvailableReviewEfforts()
+	c = &CopilotOrganizationCodeReviewSettings{}
+	c.GetAvailableReviewEfforts()
+	c = nil
+	c.GetAvailableReviewEfforts()
+}
+
+func TestCopilotOrganizationCodeReviewSettings_GetDefaultReviewEffort(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationCodeReviewSettings{}
+	c.GetDefaultReviewEffort()
+	c = nil
+	c.GetDefaultReviewEffort()
+}
+
 func TestCopilotOrganizationDetails_GetCLI(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -14351,6 +14462,49 @@ func TestCopilotOrganizationDetails_GetSeatManagementSetting(tt *testing.T) {
 	c.GetSeatManagementSetting()
 }
 
+func TestCopilotOrganizationReviewEffort_GetConfigured(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotOrganizationReviewEffort{Configured: &zeroValue}
+	c.GetConfigured()
+	c = &CopilotOrganizationReviewEffort{}
+	c.GetConfigured()
+	c = nil
+	c.GetConfigured()
+}
+
+func TestCopilotOrganizationReviewEffort_GetEditable(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationReviewEffort{}
+	c.GetEditable()
+	c = nil
+	c.GetEditable()
+}
+
+func TestCopilotOrganizationReviewEffort_GetEffective(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationReviewEffort{}
+	c.GetEffective()
+	c = nil
+	c.GetEffective()
+}
+
+func TestCopilotOrganizationReviewEffort_GetGithubDefault(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationReviewEffort{}
+	c.GetGithubDefault()
+	c = nil
+	c.GetGithubDefault()
+}
+
+func TestCopilotOrganizationReviewEffort_GetManagedBy(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotOrganizationReviewEffort{}
+	c.GetManagedBy()
+	c = nil
+	c.GetManagedBy()
+}
+
 func TestCopilotPeriodicMetrics_GetCreatedAt(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue Timestamp
@@ -14409,6 +14563,57 @@ func TestCopilotPeriodicMetrics_GetReportStartDay(tt *testing.T) {
 	c.GetReportStartDay()
 	c = nil
 	c.GetReportStartDay()
+}
+
+func TestCopilotRepositoryCodeReviewSettings_GetAvailableReviewEfforts(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CopilotRepositoryCodeReviewSettings{AvailableReviewEfforts: zeroValue}
+	c.GetAvailableReviewEfforts()
+	c = &CopilotRepositoryCodeReviewSettings{}
+	c.GetAvailableReviewEfforts()
+	c = nil
+	c.GetAvailableReviewEfforts()
+}
+
+func TestCopilotRepositoryCodeReviewSettings_GetCrossRepoContextEnabled(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotRepositoryCodeReviewSettings{}
+	c.GetCrossRepoContextEnabled()
+	c = nil
+	c.GetCrossRepoContextEnabled()
+}
+
+func TestCopilotRepositoryCodeReviewSettings_GetCustomInstructionsEnabled(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotRepositoryCodeReviewSettings{}
+	c.GetCustomInstructionsEnabled()
+	c = nil
+	c.GetCustomInstructionsEnabled()
+}
+
+func TestCopilotRepositoryCodeReviewSettings_GetMCPEnabled(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotRepositoryCodeReviewSettings{}
+	c.GetMCPEnabled()
+	c = nil
+	c.GetMCPEnabled()
+}
+
+func TestCopilotRepositoryCodeReviewSettings_GetReviewEffort(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotRepositoryCodeReviewSettings{}
+	c.GetReviewEffort()
+	c = nil
+	c.GetReviewEffort()
+}
+
+func TestCopilotRepositoryCodeReviewSettings_GetSeverityFilter(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotRepositoryCodeReviewSettings{}
+	c.GetSeverityFilter()
+	c = nil
+	c.GetSeverityFilter()
 }
 
 func TestCopilotRepositoryDailyMetrics_GetDay(tt *testing.T) {
@@ -14479,6 +14684,25 @@ func TestCopilotRepositoryDailyMetrics_GetRepoVisibility(tt *testing.T) {
 	c.GetRepoVisibility()
 	c = nil
 	c.GetRepoVisibility()
+}
+
+func TestCopilotRepositoryReviewEffort_GetConfigured(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	c := &CopilotRepositoryReviewEffort{Configured: &zeroValue}
+	c.GetConfigured()
+	c = &CopilotRepositoryReviewEffort{}
+	c.GetConfigured()
+	c = nil
+	c.GetConfigured()
+}
+
+func TestCopilotRepositoryReviewEffort_GetEffective(tt *testing.T) {
+	tt.Parallel()
+	c := &CopilotRepositoryReviewEffort{}
+	c.GetEffective()
+	c = nil
+	c.GetEffective()
 }
 
 func TestCopilotSeatBreakdown_GetActiveThisCycle(tt *testing.T) {
@@ -51691,6 +51915,33 @@ func TestRepoStatus_GetURL(tt *testing.T) {
 	r.GetURL()
 }
 
+func TestRequestCopilotCodeReviewRequest_GetReviewEffort(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RequestCopilotCodeReviewRequest{ReviewEffort: &zeroValue}
+	r.GetReviewEffort()
+	r = &RequestCopilotCodeReviewRequest{}
+	r.GetReviewEffort()
+	r = nil
+	r.GetReviewEffort()
+}
+
+func TestRequestCopilotCodeReviewResponse_GetNodeID(tt *testing.T) {
+	tt.Parallel()
+	r := &RequestCopilotCodeReviewResponse{}
+	r.GetNodeID()
+	r = nil
+	r.GetNodeID()
+}
+
+func TestRequestCopilotCodeReviewResponse_GetState(tt *testing.T) {
+	tt.Parallel()
+	r := &RequestCopilotCodeReviewResponse{}
+	r.GetState()
+	r = nil
+	r.GetState()
+}
+
 func TestRequestedAction_GetIdentifier(tt *testing.T) {
 	tt.Parallel()
 	r := &RequestedAction{}
@@ -56540,6 +56791,47 @@ func TestSelfHostRunnerPermissionsEnterprise_GetDisableSelfHostedRunnersForAllOr
 	s.GetDisableSelfHostedRunnersForAllOrgs()
 }
 
+func TestSetCopilotCodeReviewRunnerRequest_GetAllowRepositoryCustomization(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	s := &SetCopilotCodeReviewRunnerRequest{AllowRepositoryCustomization: &zeroValue}
+	s.GetAllowRepositoryCustomization()
+	s = &SetCopilotCodeReviewRunnerRequest{}
+	s.GetAllowRepositoryCustomization()
+	s = nil
+	s.GetAllowRepositoryCustomization()
+}
+
+func TestSetCopilotCodeReviewRunnerRequest_GetRunnerGroupName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SetCopilotCodeReviewRunnerRequest{RunnerGroupName: &zeroValue}
+	s.GetRunnerGroupName()
+	s = &SetCopilotCodeReviewRunnerRequest{}
+	s.GetRunnerGroupName()
+	s = nil
+	s.GetRunnerGroupName()
+}
+
+func TestSetCopilotCodeReviewRunnerRequest_GetRunnerLabels(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	s := &SetCopilotCodeReviewRunnerRequest{RunnerLabels: zeroValue}
+	s.GetRunnerLabels()
+	s = &SetCopilotCodeReviewRunnerRequest{}
+	s.GetRunnerLabels()
+	s = nil
+	s.GetRunnerLabels()
+}
+
+func TestSetCopilotCodeReviewRunnerRequest_GetRunnerType(tt *testing.T) {
+	tt.Parallel()
+	s := &SetCopilotCodeReviewRunnerRequest{}
+	s.GetRunnerType()
+	s = nil
+	s.GetRunnerType()
+}
+
 func TestSetCopilotCustomAgentsSourceRequest_GetCreateRuleset(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -56557,6 +56849,22 @@ func TestSetCopilotCustomAgentsSourceRequest_GetOrganizationID(tt *testing.T) {
 	s.GetOrganizationID()
 	s = nil
 	s.GetOrganizationID()
+}
+
+func TestSetCopilotEnterpriseCodeReviewPolicyRequest_GetPolicyState(tt *testing.T) {
+	tt.Parallel()
+	s := &SetCopilotEnterpriseCodeReviewPolicyRequest{}
+	s.GetPolicyState()
+	s = nil
+	s.GetPolicyState()
+}
+
+func TestSetCopilotOrganizationCodeReviewPolicyRequest_GetState(tt *testing.T) {
+	tt.Parallel()
+	s := &SetCopilotOrganizationCodeReviewPolicyRequest{}
+	s.GetState()
+	s = nil
+	s.GetState()
 }
 
 func TestSetMaintenanceStatusRequest_GetEnabled(tt *testing.T) {
@@ -60093,6 +60401,72 @@ func TestUpdateConnectedExternalGroupRequest_GetGroupID(tt *testing.T) {
 	u.GetGroupID()
 	u = nil
 	u.GetGroupID()
+}
+
+func TestUpdateCopilotOrganizationCodeReviewSettingsRequest_GetDefaultReviewEffort(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCopilotOrganizationCodeReviewSettingsRequest{DefaultReviewEffort: &zeroValue}
+	u.GetDefaultReviewEffort()
+	u = &UpdateCopilotOrganizationCodeReviewSettingsRequest{}
+	u.GetDefaultReviewEffort()
+	u = nil
+	u.GetDefaultReviewEffort()
+}
+
+func TestUpdateCopilotRepositoryCodeReviewSettingsRequest_GetCrossRepoContextEnabled(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateCopilotRepositoryCodeReviewSettingsRequest{CrossRepoContextEnabled: &zeroValue}
+	u.GetCrossRepoContextEnabled()
+	u = &UpdateCopilotRepositoryCodeReviewSettingsRequest{}
+	u.GetCrossRepoContextEnabled()
+	u = nil
+	u.GetCrossRepoContextEnabled()
+}
+
+func TestUpdateCopilotRepositoryCodeReviewSettingsRequest_GetCustomInstructionsEnabled(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateCopilotRepositoryCodeReviewSettingsRequest{CustomInstructionsEnabled: &zeroValue}
+	u.GetCustomInstructionsEnabled()
+	u = &UpdateCopilotRepositoryCodeReviewSettingsRequest{}
+	u.GetCustomInstructionsEnabled()
+	u = nil
+	u.GetCustomInstructionsEnabled()
+}
+
+func TestUpdateCopilotRepositoryCodeReviewSettingsRequest_GetMCPEnabled(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	u := &UpdateCopilotRepositoryCodeReviewSettingsRequest{MCPEnabled: &zeroValue}
+	u.GetMCPEnabled()
+	u = &UpdateCopilotRepositoryCodeReviewSettingsRequest{}
+	u.GetMCPEnabled()
+	u = nil
+	u.GetMCPEnabled()
+}
+
+func TestUpdateCopilotRepositoryCodeReviewSettingsRequest_GetReviewEffort(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCopilotRepositoryCodeReviewSettingsRequest{ReviewEffort: &zeroValue}
+	u.GetReviewEffort()
+	u = &UpdateCopilotRepositoryCodeReviewSettingsRequest{}
+	u.GetReviewEffort()
+	u = nil
+	u.GetReviewEffort()
+}
+
+func TestUpdateCopilotRepositoryCodeReviewSettingsRequest_GetSeverityFilter(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	u := &UpdateCopilotRepositoryCodeReviewSettingsRequest{SeverityFilter: &zeroValue}
+	u.GetSeverityFilter()
+	u = &UpdateCopilotRepositoryCodeReviewSettingsRequest{}
+	u.GetSeverityFilter()
+	u = nil
+	u.GetSeverityFilter()
 }
 
 func TestUpdateCopilotSpaceCollaboratorRequest_GetRole(tt *testing.T) {

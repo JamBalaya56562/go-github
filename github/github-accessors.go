@@ -9734,6 +9734,46 @@ func (c *CopilotCodeReviewRuleParameters) GetReviewOnPush() bool {
 	return c.ReviewOnPush
 }
 
+// GetAllowRepositoryCustomization returns the AllowRepositoryCustomization field.
+func (c *CopilotCodeReviewRunner) GetAllowRepositoryCustomization() bool {
+	if c == nil {
+		return false
+	}
+	return c.AllowRepositoryCustomization
+}
+
+// GetConfiguredBy returns the ConfiguredBy field.
+func (c *CopilotCodeReviewRunner) GetConfiguredBy() string {
+	if c == nil {
+		return ""
+	}
+	return c.ConfiguredBy
+}
+
+// GetRunnerGroupName returns the RunnerGroupName field if it's non-nil, zero value otherwise.
+func (c *CopilotCodeReviewRunner) GetRunnerGroupName() string {
+	if c == nil || c.RunnerGroupName == nil {
+		return ""
+	}
+	return *c.RunnerGroupName
+}
+
+// GetRunnerLabels returns the RunnerLabels slice if it's non-nil, nil otherwise.
+func (c *CopilotCodeReviewRunner) GetRunnerLabels() []string {
+	if c == nil || c.RunnerLabels == nil {
+		return nil
+	}
+	return c.RunnerLabels
+}
+
+// GetRunnerType returns the RunnerType field.
+func (c *CopilotCodeReviewRunner) GetRunnerType() string {
+	if c == nil {
+		return ""
+	}
+	return c.RunnerType
+}
+
 // GetEnabledRepositories returns the EnabledRepositories field.
 func (c *CopilotCodingAgentPermissions) GetEnabledRepositories() string {
 	if c == nil {
@@ -10340,6 +10380,14 @@ func (c *CopilotDotcomPullRequestsRepository) GetTotalEngagedUsers() int {
 		return 0
 	}
 	return c.TotalEngagedUsers
+}
+
+// GetPolicyState returns the PolicyState field if it's non-nil, zero value otherwise.
+func (c *CopilotEnterpriseCodeReviewPolicy) GetPolicyState() string {
+	if c == nil || c.PolicyState == nil {
+		return ""
+	}
+	return *c.PolicyState
 }
 
 // GetCustomAgents returns the CustomAgents slice if it's non-nil, nil otherwise.
@@ -11334,6 +11382,54 @@ func (c *CopilotMetricsThirdPartyAgent) GetUserInitiatedInteractionCount() int {
 	return *c.UserInitiatedInteractionCount
 }
 
+// GetConfiguredState returns the ConfiguredState field if it's non-nil, zero value otherwise.
+func (c *CopilotOrganizationCodeReviewPolicy) GetConfiguredState() string {
+	if c == nil || c.ConfiguredState == nil {
+		return ""
+	}
+	return *c.ConfiguredState
+}
+
+// GetEditable returns the Editable field.
+func (c *CopilotOrganizationCodeReviewPolicy) GetEditable() bool {
+	if c == nil {
+		return false
+	}
+	return c.Editable
+}
+
+// GetEffectiveState returns the EffectiveState field.
+func (c *CopilotOrganizationCodeReviewPolicy) GetEffectiveState() string {
+	if c == nil {
+		return ""
+	}
+	return c.EffectiveState
+}
+
+// GetManagedBy returns the ManagedBy field.
+func (c *CopilotOrganizationCodeReviewPolicy) GetManagedBy() string {
+	if c == nil {
+		return ""
+	}
+	return c.ManagedBy
+}
+
+// GetAvailableReviewEfforts returns the AvailableReviewEfforts slice if it's non-nil, nil otherwise.
+func (c *CopilotOrganizationCodeReviewSettings) GetAvailableReviewEfforts() []string {
+	if c == nil || c.AvailableReviewEfforts == nil {
+		return nil
+	}
+	return c.AvailableReviewEfforts
+}
+
+// GetDefaultReviewEffort returns the DefaultReviewEffort field.
+func (c *CopilotOrganizationCodeReviewSettings) GetDefaultReviewEffort() *CopilotOrganizationReviewEffort {
+	if c == nil {
+		return nil
+	}
+	return c.DefaultReviewEffort
+}
+
 // GetCLI returns the CLI field if it's non-nil, zero value otherwise.
 func (c *CopilotOrganizationDetails) GetCLI() string {
 	if c == nil || c.CLI == nil {
@@ -11398,6 +11494,46 @@ func (c *CopilotOrganizationDetails) GetSeatManagementSetting() string {
 	return c.SeatManagementSetting
 }
 
+// GetConfigured returns the Configured field if it's non-nil, zero value otherwise.
+func (c *CopilotOrganizationReviewEffort) GetConfigured() string {
+	if c == nil || c.Configured == nil {
+		return ""
+	}
+	return *c.Configured
+}
+
+// GetEditable returns the Editable field.
+func (c *CopilotOrganizationReviewEffort) GetEditable() bool {
+	if c == nil {
+		return false
+	}
+	return c.Editable
+}
+
+// GetEffective returns the Effective field.
+func (c *CopilotOrganizationReviewEffort) GetEffective() string {
+	if c == nil {
+		return ""
+	}
+	return c.Effective
+}
+
+// GetGithubDefault returns the GithubDefault field.
+func (c *CopilotOrganizationReviewEffort) GetGithubDefault() string {
+	if c == nil {
+		return ""
+	}
+	return c.GithubDefault
+}
+
+// GetManagedBy returns the ManagedBy field.
+func (c *CopilotOrganizationReviewEffort) GetManagedBy() string {
+	if c == nil {
+		return ""
+	}
+	return c.ManagedBy
+}
+
 // GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
 func (c *CopilotPeriodicMetrics) GetCreatedAt() Timestamp {
 	if c == nil || c.CreatedAt == nil {
@@ -11444,6 +11580,54 @@ func (c *CopilotPeriodicMetrics) GetReportStartDay() string {
 		return ""
 	}
 	return c.ReportStartDay
+}
+
+// GetAvailableReviewEfforts returns the AvailableReviewEfforts slice if it's non-nil, nil otherwise.
+func (c *CopilotRepositoryCodeReviewSettings) GetAvailableReviewEfforts() []string {
+	if c == nil || c.AvailableReviewEfforts == nil {
+		return nil
+	}
+	return c.AvailableReviewEfforts
+}
+
+// GetCrossRepoContextEnabled returns the CrossRepoContextEnabled field.
+func (c *CopilotRepositoryCodeReviewSettings) GetCrossRepoContextEnabled() bool {
+	if c == nil {
+		return false
+	}
+	return c.CrossRepoContextEnabled
+}
+
+// GetCustomInstructionsEnabled returns the CustomInstructionsEnabled field.
+func (c *CopilotRepositoryCodeReviewSettings) GetCustomInstructionsEnabled() bool {
+	if c == nil {
+		return false
+	}
+	return c.CustomInstructionsEnabled
+}
+
+// GetMCPEnabled returns the MCPEnabled field.
+func (c *CopilotRepositoryCodeReviewSettings) GetMCPEnabled() bool {
+	if c == nil {
+		return false
+	}
+	return c.MCPEnabled
+}
+
+// GetReviewEffort returns the ReviewEffort field.
+func (c *CopilotRepositoryCodeReviewSettings) GetReviewEffort() *CopilotRepositoryReviewEffort {
+	if c == nil {
+		return nil
+	}
+	return c.ReviewEffort
+}
+
+// GetSeverityFilter returns the SeverityFilter field.
+func (c *CopilotRepositoryCodeReviewSettings) GetSeverityFilter() string {
+	if c == nil {
+		return ""
+	}
+	return c.SeverityFilter
 }
 
 // GetDay returns the Day field.
@@ -11508,6 +11692,22 @@ func (c *CopilotRepositoryDailyMetrics) GetRepoVisibility() string {
 		return ""
 	}
 	return c.RepoVisibility
+}
+
+// GetConfigured returns the Configured field if it's non-nil, zero value otherwise.
+func (c *CopilotRepositoryReviewEffort) GetConfigured() string {
+	if c == nil || c.Configured == nil {
+		return ""
+	}
+	return *c.Configured
+}
+
+// GetEffective returns the Effective field.
+func (c *CopilotRepositoryReviewEffort) GetEffective() string {
+	if c == nil {
+		return ""
+	}
+	return c.Effective
 }
 
 // GetActiveThisCycle returns the ActiveThisCycle field.
@@ -41574,6 +41774,30 @@ func (r *RepoStatus) GetURL() string {
 	return *r.URL
 }
 
+// GetReviewEffort returns the ReviewEffort field if it's non-nil, zero value otherwise.
+func (r *RequestCopilotCodeReviewRequest) GetReviewEffort() string {
+	if r == nil || r.ReviewEffort == nil {
+		return ""
+	}
+	return *r.ReviewEffort
+}
+
+// GetNodeID returns the NodeID field.
+func (r *RequestCopilotCodeReviewResponse) GetNodeID() string {
+	if r == nil {
+		return ""
+	}
+	return r.NodeID
+}
+
+// GetState returns the State field.
+func (r *RequestCopilotCodeReviewResponse) GetState() string {
+	if r == nil {
+		return ""
+	}
+	return r.State
+}
+
 // GetIdentifier returns the Identifier field.
 func (r *RequestedAction) GetIdentifier() string {
 	if r == nil {
@@ -45478,6 +45702,38 @@ func (s *SelfHostRunnerPermissionsEnterprise) GetDisableSelfHostedRunnersForAllO
 	return s.DisableSelfHostedRunnersForAllOrgs
 }
 
+// GetAllowRepositoryCustomization returns the AllowRepositoryCustomization field if it's non-nil, zero value otherwise.
+func (s *SetCopilotCodeReviewRunnerRequest) GetAllowRepositoryCustomization() bool {
+	if s == nil || s.AllowRepositoryCustomization == nil {
+		return false
+	}
+	return *s.AllowRepositoryCustomization
+}
+
+// GetRunnerGroupName returns the RunnerGroupName field if it's non-nil, zero value otherwise.
+func (s *SetCopilotCodeReviewRunnerRequest) GetRunnerGroupName() string {
+	if s == nil || s.RunnerGroupName == nil {
+		return ""
+	}
+	return *s.RunnerGroupName
+}
+
+// GetRunnerLabels returns the RunnerLabels slice if it's non-nil, nil otherwise.
+func (s *SetCopilotCodeReviewRunnerRequest) GetRunnerLabels() []string {
+	if s == nil || s.RunnerLabels == nil {
+		return nil
+	}
+	return s.RunnerLabels
+}
+
+// GetRunnerType returns the RunnerType field.
+func (s *SetCopilotCodeReviewRunnerRequest) GetRunnerType() string {
+	if s == nil {
+		return ""
+	}
+	return s.RunnerType
+}
+
 // GetCreateRuleset returns the CreateRuleset field if it's non-nil, zero value otherwise.
 func (s *SetCopilotCustomAgentsSourceRequest) GetCreateRuleset() bool {
 	if s == nil || s.CreateRuleset == nil {
@@ -45492,6 +45748,22 @@ func (s *SetCopilotCustomAgentsSourceRequest) GetOrganizationID() int64 {
 		return 0
 	}
 	return s.OrganizationID
+}
+
+// GetPolicyState returns the PolicyState field.
+func (s *SetCopilotEnterpriseCodeReviewPolicyRequest) GetPolicyState() string {
+	if s == nil {
+		return ""
+	}
+	return s.PolicyState
+}
+
+// GetState returns the State field.
+func (s *SetCopilotOrganizationCodeReviewPolicyRequest) GetState() string {
+	if s == nil {
+		return ""
+	}
+	return s.State
 }
 
 // GetEnabled returns the Enabled field.
@@ -48284,6 +48556,54 @@ func (u *UpdateConnectedExternalGroupRequest) GetGroupID() int64 {
 		return 0
 	}
 	return u.GroupID
+}
+
+// GetDefaultReviewEffort returns the DefaultReviewEffort field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotOrganizationCodeReviewSettingsRequest) GetDefaultReviewEffort() string {
+	if u == nil || u.DefaultReviewEffort == nil {
+		return ""
+	}
+	return *u.DefaultReviewEffort
+}
+
+// GetCrossRepoContextEnabled returns the CrossRepoContextEnabled field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotRepositoryCodeReviewSettingsRequest) GetCrossRepoContextEnabled() bool {
+	if u == nil || u.CrossRepoContextEnabled == nil {
+		return false
+	}
+	return *u.CrossRepoContextEnabled
+}
+
+// GetCustomInstructionsEnabled returns the CustomInstructionsEnabled field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotRepositoryCodeReviewSettingsRequest) GetCustomInstructionsEnabled() bool {
+	if u == nil || u.CustomInstructionsEnabled == nil {
+		return false
+	}
+	return *u.CustomInstructionsEnabled
+}
+
+// GetMCPEnabled returns the MCPEnabled field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotRepositoryCodeReviewSettingsRequest) GetMCPEnabled() bool {
+	if u == nil || u.MCPEnabled == nil {
+		return false
+	}
+	return *u.MCPEnabled
+}
+
+// GetReviewEffort returns the ReviewEffort field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotRepositoryCodeReviewSettingsRequest) GetReviewEffort() string {
+	if u == nil || u.ReviewEffort == nil {
+		return ""
+	}
+	return *u.ReviewEffort
+}
+
+// GetSeverityFilter returns the SeverityFilter field if it's non-nil, zero value otherwise.
+func (u *UpdateCopilotRepositoryCodeReviewSettingsRequest) GetSeverityFilter() string {
+	if u == nil || u.SeverityFilter == nil {
+		return ""
+	}
+	return *u.SeverityFilter
 }
 
 // GetRole returns the Role field.
