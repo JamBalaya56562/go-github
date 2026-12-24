@@ -5974,6 +5974,22 @@ func TestCampaignCodeScanningAlert_GetRepositoryID(tt *testing.T) {
 	c.GetRepositoryID()
 }
 
+func TestCancelCustomPatternsDryRunResponse_GetDryRunID(tt *testing.T) {
+	tt.Parallel()
+	c := &CancelCustomPatternsDryRunResponse{}
+	c.GetDryRunID()
+	c = nil
+	c.GetDryRunID()
+}
+
+func TestCancelCustomPatternsDryRunResponse_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	c := &CancelCustomPatternsDryRunResponse{}
+	c.GetStatus()
+	c = nil
+	c.GetStatus()
+}
+
 func TestCheckRun_GetApp(tt *testing.T) {
 	tt.Parallel()
 	c := &CheckRun{}
@@ -55410,6 +55426,60 @@ func TestSecretScanningCustomPattern_GetUpdatedAt(tt *testing.T) {
 	s.GetUpdatedAt()
 }
 
+func TestSecretScanningCustomPatternDryRunResult_GetCustomPatternVersion(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningCustomPatternDryRunResult{CustomPatternVersion: &zeroValue}
+	s.GetCustomPatternVersion()
+	s = &SecretScanningCustomPatternDryRunResult{}
+	s.GetCustomPatternVersion()
+	s = nil
+	s.GetCustomPatternVersion()
+}
+
+func TestSecretScanningCustomPatternDryRunResult_GetID(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternDryRunResult{}
+	s.GetID()
+	s = nil
+	s.GetID()
+}
+
+func TestSecretScanningCustomPatternDryRunResult_GetMatchCount(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternDryRunResult{}
+	s.GetMatchCount()
+	s = nil
+	s.GetMatchCount()
+}
+
+func TestSecretScanningCustomPatternDryRunResult_GetName(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternDryRunResult{}
+	s.GetName()
+	s = nil
+	s.GetName()
+}
+
+func TestSecretScanningCustomPatternDryRunResult_GetReason(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningCustomPatternDryRunResult{Reason: &zeroValue}
+	s.GetReason()
+	s = &SecretScanningCustomPatternDryRunResult{}
+	s.GetReason()
+	s = nil
+	s.GetReason()
+}
+
+func TestSecretScanningCustomPatternDryRunResult_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternDryRunResult{}
+	s.GetStatus()
+	s = nil
+	s.GetStatus()
+}
+
 func TestSecretScanningCustomPatternListOptions_GetAfter(tt *testing.T) {
 	tt.Parallel()
 	s := &SecretScanningCustomPatternListOptions{}
@@ -55518,6 +55588,63 @@ func TestSecretScanningCustomPatternRequest_GetStartDelimiter(tt *testing.T) {
 	s.GetStartDelimiter()
 }
 
+func TestSecretScanningCustomPatternsDryRun_GetDryRunID(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternsDryRun{}
+	s.GetDryRunID()
+	s = nil
+	s.GetDryRunID()
+}
+
+func TestSecretScanningCustomPatternsDryRun_GetFinishedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	s := &SecretScanningCustomPatternsDryRun{FinishedAt: &zeroValue}
+	s.GetFinishedAt()
+	s = &SecretScanningCustomPatternsDryRun{}
+	s.GetFinishedAt()
+	s = nil
+	s.GetFinishedAt()
+}
+
+func TestSecretScanningCustomPatternsDryRun_GetPatterns(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*SecretScanningCustomPatternDryRunResult{}
+	s := &SecretScanningCustomPatternsDryRun{Patterns: zeroValue}
+	s.GetPatterns()
+	s = &SecretScanningCustomPatternsDryRun{}
+	s.GetPatterns()
+	s = nil
+	s.GetPatterns()
+}
+
+func TestSecretScanningCustomPatternsDryRun_GetStartedAt(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	s := &SecretScanningCustomPatternsDryRun{StartedAt: &zeroValue}
+	s.GetStartedAt()
+	s = &SecretScanningCustomPatternsDryRun{}
+	s.GetStartedAt()
+	s = nil
+	s.GetStartedAt()
+}
+
+func TestSecretScanningCustomPatternsDryRun_GetStatus(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternsDryRun{}
+	s.GetStatus()
+	s = nil
+	s.GetStatus()
+}
+
+func TestSecretScanningCustomPatternsDryRun_GetTotalRepos(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternsDryRun{}
+	s.GetTotalRepos()
+	s = nil
+	s.GetTotalRepos()
+}
+
 func TestSecretScanningCustomPatternSetting_GetCustomPatternVersion(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue string
@@ -55559,6 +55686,25 @@ func TestSecretScanningCustomPatternToDelete_GetCustomPatternVersion(tt *testing
 func TestSecretScanningCustomPatternToDelete_GetPatternID(tt *testing.T) {
 	tt.Parallel()
 	s := &SecretScanningCustomPatternToDelete{}
+	s.GetPatternID()
+	s = nil
+	s.GetPatternID()
+}
+
+func TestSecretScanningCustomPatternToDryRun_GetCustomPatternVersion(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	s := &SecretScanningCustomPatternToDryRun{CustomPatternVersion: &zeroValue}
+	s.GetCustomPatternVersion()
+	s = &SecretScanningCustomPatternToDryRun{}
+	s.GetCustomPatternVersion()
+	s = nil
+	s.GetCustomPatternVersion()
+}
+
+func TestSecretScanningCustomPatternToDryRun_GetPatternID(tt *testing.T) {
+	tt.Parallel()
+	s := &SecretScanningCustomPatternToDryRun{}
 	s.GetPatternID()
 	s = nil
 	s.GetPatternID()
@@ -57359,6 +57505,69 @@ func TestStarredRepository_GetStarredAt(tt *testing.T) {
 	s.GetStarredAt()
 	s = nil
 	s.GetStarredAt()
+}
+
+func TestStartCustomPatternsDryRunForEnterpriseRequest_GetPatterns(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*SecretScanningCustomPatternToDryRun{}
+	s := &StartCustomPatternsDryRunForEnterpriseRequest{Patterns: zeroValue}
+	s.GetPatterns()
+	s = &StartCustomPatternsDryRunForEnterpriseRequest{}
+	s.GetPatterns()
+	s = nil
+	s.GetPatterns()
+}
+
+func TestStartCustomPatternsDryRunForEnterpriseRequest_GetSelectedRepositoryIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	s := &StartCustomPatternsDryRunForEnterpriseRequest{SelectedRepositoryIDs: zeroValue}
+	s.GetSelectedRepositoryIDs()
+	s = &StartCustomPatternsDryRunForEnterpriseRequest{}
+	s.GetSelectedRepositoryIDs()
+	s = nil
+	s.GetSelectedRepositoryIDs()
+}
+
+func TestStartCustomPatternsDryRunForOrgRequest_GetPatterns(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*SecretScanningCustomPatternToDryRun{}
+	s := &StartCustomPatternsDryRunForOrgRequest{Patterns: zeroValue}
+	s.GetPatterns()
+	s = &StartCustomPatternsDryRunForOrgRequest{}
+	s.GetPatterns()
+	s = nil
+	s.GetPatterns()
+}
+
+func TestStartCustomPatternsDryRunForOrgRequest_GetSelectedRepositoryIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	s := &StartCustomPatternsDryRunForOrgRequest{SelectedRepositoryIDs: zeroValue}
+	s.GetSelectedRepositoryIDs()
+	s = &StartCustomPatternsDryRunForOrgRequest{}
+	s.GetSelectedRepositoryIDs()
+	s = nil
+	s.GetSelectedRepositoryIDs()
+}
+
+func TestStartCustomPatternsDryRunForRepoRequest_GetPatterns(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*SecretScanningCustomPatternToDryRun{}
+	s := &StartCustomPatternsDryRunForRepoRequest{Patterns: zeroValue}
+	s.GetPatterns()
+	s = &StartCustomPatternsDryRunForRepoRequest{}
+	s.GetPatterns()
+	s = nil
+	s.GetPatterns()
+}
+
+func TestStartCustomPatternsDryRunResponse_GetDryRunID(tt *testing.T) {
+	tt.Parallel()
+	s := &StartCustomPatternsDryRunResponse{}
+	s.GetDryRunID()
+	s = nil
+	s.GetDryRunID()
 }
 
 func TestStatusEvent_GetBranches(tt *testing.T) {

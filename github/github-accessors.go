@@ -4758,6 +4758,22 @@ func (c *CampaignCodeScanningAlert) GetRepositoryID() int64 {
 	return c.RepositoryID
 }
 
+// GetDryRunID returns the DryRunID field.
+func (c *CancelCustomPatternsDryRunResponse) GetDryRunID() int64 {
+	if c == nil {
+		return 0
+	}
+	return c.DryRunID
+}
+
+// GetStatus returns the Status field.
+func (c *CancelCustomPatternsDryRunResponse) GetStatus() string {
+	if c == nil {
+		return ""
+	}
+	return c.Status
+}
+
 // GetApp returns the App field.
 func (c *CheckRun) GetApp() *App {
 	if c == nil {
@@ -44558,6 +44574,54 @@ func (s *SecretScanningCustomPattern) GetUpdatedAt() Timestamp {
 	return *s.UpdatedAt
 }
 
+// GetCustomPatternVersion returns the CustomPatternVersion field if it's non-nil, zero value otherwise.
+func (s *SecretScanningCustomPatternDryRunResult) GetCustomPatternVersion() string {
+	if s == nil || s.CustomPatternVersion == nil {
+		return ""
+	}
+	return *s.CustomPatternVersion
+}
+
+// GetID returns the ID field.
+func (s *SecretScanningCustomPatternDryRunResult) GetID() int64 {
+	if s == nil {
+		return 0
+	}
+	return s.ID
+}
+
+// GetMatchCount returns the MatchCount field.
+func (s *SecretScanningCustomPatternDryRunResult) GetMatchCount() int {
+	if s == nil {
+		return 0
+	}
+	return s.MatchCount
+}
+
+// GetName returns the Name field.
+func (s *SecretScanningCustomPatternDryRunResult) GetName() string {
+	if s == nil {
+		return ""
+	}
+	return s.Name
+}
+
+// GetReason returns the Reason field if it's non-nil, zero value otherwise.
+func (s *SecretScanningCustomPatternDryRunResult) GetReason() string {
+	if s == nil || s.Reason == nil {
+		return ""
+	}
+	return *s.Reason
+}
+
+// GetStatus returns the Status field.
+func (s *SecretScanningCustomPatternDryRunResult) GetStatus() string {
+	if s == nil {
+		return ""
+	}
+	return s.Status
+}
+
 // GetAfter returns the After field.
 func (s *SecretScanningCustomPatternListOptions) GetAfter() string {
 	if s == nil {
@@ -44654,6 +44718,54 @@ func (s *SecretScanningCustomPatternRequest) GetStartDelimiter() string {
 	return *s.StartDelimiter
 }
 
+// GetDryRunID returns the DryRunID field.
+func (s *SecretScanningCustomPatternsDryRun) GetDryRunID() int64 {
+	if s == nil {
+		return 0
+	}
+	return s.DryRunID
+}
+
+// GetFinishedAt returns the FinishedAt field if it's non-nil, zero value otherwise.
+func (s *SecretScanningCustomPatternsDryRun) GetFinishedAt() Timestamp {
+	if s == nil || s.FinishedAt == nil {
+		return Timestamp{}
+	}
+	return *s.FinishedAt
+}
+
+// GetPatterns returns the Patterns slice if it's non-nil, nil otherwise.
+func (s *SecretScanningCustomPatternsDryRun) GetPatterns() []*SecretScanningCustomPatternDryRunResult {
+	if s == nil || s.Patterns == nil {
+		return nil
+	}
+	return s.Patterns
+}
+
+// GetStartedAt returns the StartedAt field if it's non-nil, zero value otherwise.
+func (s *SecretScanningCustomPatternsDryRun) GetStartedAt() Timestamp {
+	if s == nil || s.StartedAt == nil {
+		return Timestamp{}
+	}
+	return *s.StartedAt
+}
+
+// GetStatus returns the Status field.
+func (s *SecretScanningCustomPatternsDryRun) GetStatus() string {
+	if s == nil {
+		return ""
+	}
+	return s.Status
+}
+
+// GetTotalRepos returns the TotalRepos field.
+func (s *SecretScanningCustomPatternsDryRun) GetTotalRepos() int {
+	if s == nil {
+		return 0
+	}
+	return s.TotalRepos
+}
+
 // GetCustomPatternVersion returns the CustomPatternVersion field if it's non-nil, zero value otherwise.
 func (s *SecretScanningCustomPatternSetting) GetCustomPatternVersion() string {
 	if s == nil || s.CustomPatternVersion == nil {
@@ -44688,6 +44800,22 @@ func (s *SecretScanningCustomPatternToDelete) GetCustomPatternVersion() string {
 
 // GetPatternID returns the PatternID field.
 func (s *SecretScanningCustomPatternToDelete) GetPatternID() int64 {
+	if s == nil {
+		return 0
+	}
+	return s.PatternID
+}
+
+// GetCustomPatternVersion returns the CustomPatternVersion field if it's non-nil, zero value otherwise.
+func (s *SecretScanningCustomPatternToDryRun) GetCustomPatternVersion() string {
+	if s == nil || s.CustomPatternVersion == nil {
+		return ""
+	}
+	return *s.CustomPatternVersion
+}
+
+// GetPatternID returns the PatternID field.
+func (s *SecretScanningCustomPatternToDryRun) GetPatternID() int64 {
 	if s == nil {
 		return 0
 	}
@@ -46156,6 +46284,54 @@ func (s *StarredRepository) GetStarredAt() Timestamp {
 		return Timestamp{}
 	}
 	return *s.StarredAt
+}
+
+// GetPatterns returns the Patterns slice if it's non-nil, nil otherwise.
+func (s *StartCustomPatternsDryRunForEnterpriseRequest) GetPatterns() []*SecretScanningCustomPatternToDryRun {
+	if s == nil || s.Patterns == nil {
+		return nil
+	}
+	return s.Patterns
+}
+
+// GetSelectedRepositoryIDs returns the SelectedRepositoryIDs slice if it's non-nil, nil otherwise.
+func (s *StartCustomPatternsDryRunForEnterpriseRequest) GetSelectedRepositoryIDs() []int64 {
+	if s == nil || s.SelectedRepositoryIDs == nil {
+		return nil
+	}
+	return s.SelectedRepositoryIDs
+}
+
+// GetPatterns returns the Patterns slice if it's non-nil, nil otherwise.
+func (s *StartCustomPatternsDryRunForOrgRequest) GetPatterns() []*SecretScanningCustomPatternToDryRun {
+	if s == nil || s.Patterns == nil {
+		return nil
+	}
+	return s.Patterns
+}
+
+// GetSelectedRepositoryIDs returns the SelectedRepositoryIDs slice if it's non-nil, nil otherwise.
+func (s *StartCustomPatternsDryRunForOrgRequest) GetSelectedRepositoryIDs() []int64 {
+	if s == nil || s.SelectedRepositoryIDs == nil {
+		return nil
+	}
+	return s.SelectedRepositoryIDs
+}
+
+// GetPatterns returns the Patterns slice if it's non-nil, nil otherwise.
+func (s *StartCustomPatternsDryRunForRepoRequest) GetPatterns() []*SecretScanningCustomPatternToDryRun {
+	if s == nil || s.Patterns == nil {
+		return nil
+	}
+	return s.Patterns
+}
+
+// GetDryRunID returns the DryRunID field.
+func (s *StartCustomPatternsDryRunResponse) GetDryRunID() int64 {
+	if s == nil {
+		return 0
+	}
+	return s.DryRunID
 }
 
 // GetBranches returns the Branches slice if it's non-nil, nil otherwise.
