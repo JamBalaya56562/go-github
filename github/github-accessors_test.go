@@ -3948,6 +3948,102 @@ func TestAttestation_GetRepositoryID(tt *testing.T) {
 	a.GetRepositoryID()
 }
 
+func TestAttestationRepository_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &AttestationRepository{ID: &zeroValue}
+	a.GetID()
+	a = &AttestationRepository{}
+	a.GetID()
+	a = nil
+	a.GetID()
+}
+
+func TestAttestationRepository_GetName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &AttestationRepository{Name: &zeroValue}
+	a.GetName()
+	a = &AttestationRepository{}
+	a.GetName()
+	a = nil
+	a.GetName()
+}
+
+func TestAttestationsBySubjectDigestsRequest_GetPredicateType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &AttestationsBySubjectDigestsRequest{PredicateType: &zeroValue}
+	a.GetPredicateType()
+	a = &AttestationsBySubjectDigestsRequest{}
+	a.GetPredicateType()
+	a = nil
+	a.GetPredicateType()
+}
+
+func TestAttestationsBySubjectDigestsRequest_GetSubjectDigests(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	a := &AttestationsBySubjectDigestsRequest{SubjectDigests: zeroValue}
+	a.GetSubjectDigests()
+	a = &AttestationsBySubjectDigestsRequest{}
+	a.GetSubjectDigests()
+	a = nil
+	a.GetSubjectDigests()
+}
+
+func TestAttestationsBySubjectDigestsResponse_GetPageInfo(tt *testing.T) {
+	tt.Parallel()
+	a := &AttestationsBySubjectDigestsResponse{}
+	a.GetPageInfo()
+	a = nil
+	a.GetPageInfo()
+}
+
+func TestAttestationsPageInfo_GetHasNext(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	a := &AttestationsPageInfo{HasNext: &zeroValue}
+	a.GetHasNext()
+	a = &AttestationsPageInfo{}
+	a.GetHasNext()
+	a = nil
+	a.GetHasNext()
+}
+
+func TestAttestationsPageInfo_GetHasPrevious(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue bool
+	a := &AttestationsPageInfo{HasPrevious: &zeroValue}
+	a.GetHasPrevious()
+	a = &AttestationsPageInfo{}
+	a.GetHasPrevious()
+	a = nil
+	a.GetHasPrevious()
+}
+
+func TestAttestationsPageInfo_GetNext(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &AttestationsPageInfo{Next: &zeroValue}
+	a.GetNext()
+	a = &AttestationsPageInfo{}
+	a.GetNext()
+	a = nil
+	a.GetNext()
+}
+
+func TestAttestationsPageInfo_GetPrevious(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &AttestationsPageInfo{Previous: &zeroValue}
+	a.GetPrevious()
+	a = &AttestationsPageInfo{}
+	a.GetPrevious()
+	a = nil
+	a.GetPrevious()
+}
+
 func TestAttestationsResponse_GetAttestations(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []*Attestation{}
@@ -16156,6 +16252,25 @@ func TestCreateArtifactStorageRequest_GetVersion(tt *testing.T) {
 	c.GetVersion()
 }
 
+func TestCreateAttestationRequest_GetBundle(tt *testing.T) {
+	tt.Parallel()
+	c := &CreateAttestationRequest{}
+	c.GetBundle()
+	c = nil
+	c.GetBundle()
+}
+
+func TestCreateAttestationResponse_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	c := &CreateAttestationResponse{ID: &zeroValue}
+	c.GetID()
+	c = &CreateAttestationResponse{}
+	c.GetID()
+	c = nil
+	c.GetID()
+}
+
 func TestCreateAutolinkRequest_GetIsAlphanumeric(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue bool
@@ -19855,6 +19970,28 @@ func TestDeleteAnalysis_GetNextAnalysisURL(tt *testing.T) {
 	d.GetNextAnalysisURL()
 	d = nil
 	d.GetNextAnalysisURL()
+}
+
+func TestDeleteAttestationsRequest_GetAttestationIDs(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []int64{}
+	d := &DeleteAttestationsRequest{AttestationIDs: zeroValue}
+	d.GetAttestationIDs()
+	d = &DeleteAttestationsRequest{}
+	d.GetAttestationIDs()
+	d = nil
+	d.GetAttestationIDs()
+}
+
+func TestDeleteAttestationsRequest_GetSubjectDigests(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	d := &DeleteAttestationsRequest{SubjectDigests: zeroValue}
+	d.GetSubjectDigests()
+	d = &DeleteAttestationsRequest{}
+	d.GetSubjectDigests()
+	d = nil
+	d.GetSubjectDigests()
 }
 
 func TestDeleteCostCenterResponse_GetCostCenterState(tt *testing.T) {
@@ -32520,6 +32657,14 @@ func TestListArtifactsOptions_GetName(tt *testing.T) {
 	l.GetName()
 	l = nil
 	l.GetName()
+}
+
+func TestListAttestationRepositoriesOptions_GetPredicateType(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAttestationRepositoriesOptions{}
+	l.GetPredicateType()
+	l = nil
+	l.GetPredicateType()
 }
 
 func TestListCampaignsOptions_GetDirection(tt *testing.T) {

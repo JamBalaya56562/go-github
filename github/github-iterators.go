@@ -5132,6 +5132,39 @@ func (s *OrganizationsService) ListAllRepositoryRulesetsIter(ctx context.Context
 	}
 }
 
+// ListAttestationRepositoriesIter returns an iterator that paginates through all results of ListAttestationRepositories.
+func (s *OrganizationsService) ListAttestationRepositoriesIter(ctx context.Context, org string, opts *ListAttestationRepositoriesOptions) iter.Seq2[*AttestationRepository, error] {
+	return func(yield func(*AttestationRepository, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListAttestationRepositoriesOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListAttestationRepositories(ctx, org, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.After == "" && resp.NextPageToken == "" {
+				break
+			}
+			opts.ListCursorOptions.After = resp.After
+			opts.ListCursorOptions.Page = resp.NextPageToken
+		}
+	}
+}
+
 // ListAttestationsIter returns an iterator that paginates through all results of ListAttestations.
 func (s *OrganizationsService) ListAttestationsIter(ctx context.Context, org string, subjectDigest string, opts *ListCursorOptions) iter.Seq2[*Attestation, error] {
 	return func(yield func(*Attestation, error) bool) {

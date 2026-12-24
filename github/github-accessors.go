@@ -3158,6 +3158,78 @@ func (a *Attestation) GetRepositoryID() int64 {
 	return a.RepositoryID
 }
 
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (a *AttestationRepository) GetID() int64 {
+	if a == nil || a.ID == nil {
+		return 0
+	}
+	return *a.ID
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (a *AttestationRepository) GetName() string {
+	if a == nil || a.Name == nil {
+		return ""
+	}
+	return *a.Name
+}
+
+// GetPredicateType returns the PredicateType field if it's non-nil, zero value otherwise.
+func (a *AttestationsBySubjectDigestsRequest) GetPredicateType() string {
+	if a == nil || a.PredicateType == nil {
+		return ""
+	}
+	return *a.PredicateType
+}
+
+// GetSubjectDigests returns the SubjectDigests slice if it's non-nil, nil otherwise.
+func (a *AttestationsBySubjectDigestsRequest) GetSubjectDigests() []string {
+	if a == nil || a.SubjectDigests == nil {
+		return nil
+	}
+	return a.SubjectDigests
+}
+
+// GetPageInfo returns the PageInfo field.
+func (a *AttestationsBySubjectDigestsResponse) GetPageInfo() *AttestationsPageInfo {
+	if a == nil {
+		return nil
+	}
+	return a.PageInfo
+}
+
+// GetHasNext returns the HasNext field if it's non-nil, zero value otherwise.
+func (a *AttestationsPageInfo) GetHasNext() bool {
+	if a == nil || a.HasNext == nil {
+		return false
+	}
+	return *a.HasNext
+}
+
+// GetHasPrevious returns the HasPrevious field if it's non-nil, zero value otherwise.
+func (a *AttestationsPageInfo) GetHasPrevious() bool {
+	if a == nil || a.HasPrevious == nil {
+		return false
+	}
+	return *a.HasPrevious
+}
+
+// GetNext returns the Next field if it's non-nil, zero value otherwise.
+func (a *AttestationsPageInfo) GetNext() string {
+	if a == nil || a.Next == nil {
+		return ""
+	}
+	return *a.Next
+}
+
+// GetPrevious returns the Previous field if it's non-nil, zero value otherwise.
+func (a *AttestationsPageInfo) GetPrevious() string {
+	if a == nil || a.Previous == nil {
+		return ""
+	}
+	return *a.Previous
+}
+
 // GetAttestations returns the Attestations slice if it's non-nil, nil otherwise.
 func (a *AttestationsResponse) GetAttestations() []*Attestation {
 	if a == nil || a.Attestations == nil {
@@ -12870,6 +12942,22 @@ func (c *CreateArtifactStorageRequest) GetVersion() string {
 	return *c.Version
 }
 
+// GetBundle returns the Bundle field.
+func (c *CreateAttestationRequest) GetBundle() json.RawMessage {
+	if c == nil {
+		return json.RawMessage{}
+	}
+	return c.Bundle
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (c *CreateAttestationResponse) GetID() int64 {
+	if c == nil || c.ID == nil {
+		return 0
+	}
+	return *c.ID
+}
+
 // GetIsAlphanumeric returns the IsAlphanumeric field if it's non-nil, zero value otherwise.
 func (c *CreateAutolinkRequest) GetIsAlphanumeric() bool {
 	if c == nil || c.IsAlphanumeric == nil {
@@ -15780,6 +15868,22 @@ func (d *DeleteAnalysis) GetNextAnalysisURL() string {
 		return ""
 	}
 	return *d.NextAnalysisURL
+}
+
+// GetAttestationIDs returns the AttestationIDs slice if it's non-nil, nil otherwise.
+func (d *DeleteAttestationsRequest) GetAttestationIDs() []int64 {
+	if d == nil || d.AttestationIDs == nil {
+		return nil
+	}
+	return d.AttestationIDs
+}
+
+// GetSubjectDigests returns the SubjectDigests slice if it's non-nil, nil otherwise.
+func (d *DeleteAttestationsRequest) GetSubjectDigests() []string {
+	if d == nil || d.SubjectDigests == nil {
+		return nil
+	}
+	return d.SubjectDigests
 }
 
 // GetCostCenterState returns the CostCenterState field.
@@ -26036,6 +26140,14 @@ func (l *ListArtifactsOptions) GetName() string {
 		return ""
 	}
 	return *l.Name
+}
+
+// GetPredicateType returns the PredicateType field.
+func (l *ListAttestationRepositoriesOptions) GetPredicateType() string {
+	if l == nil {
+		return ""
+	}
+	return l.PredicateType
 }
 
 // GetDirection returns the Direction field.
