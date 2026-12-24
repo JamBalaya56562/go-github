@@ -5100,6 +5100,102 @@ func (s *OrganizationsService) ListIter(ctx context.Context, user string, opts *
 	}
 }
 
+// ListAPIInsightsRouteStatsByActorIter returns an iterator that paginates through all results of ListAPIInsightsRouteStatsByActor.
+func (s *OrganizationsService) ListAPIInsightsRouteStatsByActorIter(ctx context.Context, org string, actorType string, actorID int64, opts *ListAPIInsightsRouteStatsByActorOptions) iter.Seq2[*APIInsightsRouteStats, error] {
+	return func(yield func(*APIInsightsRouteStats, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListAPIInsightsRouteStatsByActorOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListAPIInsightsRouteStatsByActor(ctx, org, actorType, actorID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
+// ListAPIInsightsSubjectStatsIter returns an iterator that paginates through all results of ListAPIInsightsSubjectStats.
+func (s *OrganizationsService) ListAPIInsightsSubjectStatsIter(ctx context.Context, org string, opts *ListAPIInsightsSubjectStatsOptions) iter.Seq2[*APIInsightsSubjectStats, error] {
+	return func(yield func(*APIInsightsSubjectStats, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListAPIInsightsSubjectStatsOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListAPIInsightsSubjectStats(ctx, org, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
+// ListAPIInsightsUserStatsIter returns an iterator that paginates through all results of ListAPIInsightsUserStats.
+func (s *OrganizationsService) ListAPIInsightsUserStatsIter(ctx context.Context, org string, userID int64, opts *ListAPIInsightsUserStatsOptions) iter.Seq2[*APIInsightsUserStats, error] {
+	return func(yield func(*APIInsightsUserStats, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListAPIInsightsUserStatsOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListAPIInsightsUserStats(ctx, org, userID, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.ListOptions.Page = resp.NextPage
+		}
+	}
+}
+
 // ListAllRepositoryRulesetsIter returns an iterator that paginates through all results of ListAllRepositoryRulesets.
 func (s *OrganizationsService) ListAllRepositoryRulesetsIter(ctx context.Context, org string, opts *ListOptions) iter.Seq2[*RepositoryRuleset, error] {
 	return func(yield func(*RepositoryRuleset, error) bool) {

@@ -2650,6 +2650,349 @@ func TestAnnouncementBanner_GetUserDismissible(tt *testing.T) {
 	a.GetUserDismissible()
 }
 
+func TestAPIInsightsRouteStats_GetAPIRoute(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &APIInsightsRouteStats{APIRoute: &zeroValue}
+	a.GetAPIRoute()
+	a = &APIInsightsRouteStats{}
+	a.GetAPIRoute()
+	a = nil
+	a.GetAPIRoute()
+}
+
+func TestAPIInsightsRouteStats_GetHTTPMethod(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &APIInsightsRouteStats{HTTPMethod: &zeroValue}
+	a.GetHTTPMethod()
+	a = &APIInsightsRouteStats{}
+	a.GetHTTPMethod()
+	a = nil
+	a.GetHTTPMethod()
+}
+
+func TestAPIInsightsRouteStats_GetLastRateLimitedTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &APIInsightsRouteStats{LastRateLimitedTimestamp: &zeroValue}
+	a.GetLastRateLimitedTimestamp()
+	a = &APIInsightsRouteStats{}
+	a.GetLastRateLimitedTimestamp()
+	a = nil
+	a.GetLastRateLimitedTimestamp()
+}
+
+func TestAPIInsightsRouteStats_GetLastRequestTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &APIInsightsRouteStats{LastRequestTimestamp: &zeroValue}
+	a.GetLastRequestTimestamp()
+	a = &APIInsightsRouteStats{}
+	a.GetLastRequestTimestamp()
+	a = nil
+	a.GetLastRequestTimestamp()
+}
+
+func TestAPIInsightsRouteStats_GetRateLimitedRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsRouteStats{RateLimitedRequestCount: &zeroValue}
+	a.GetRateLimitedRequestCount()
+	a = &APIInsightsRouteStats{}
+	a.GetRateLimitedRequestCount()
+	a = nil
+	a.GetRateLimitedRequestCount()
+}
+
+func TestAPIInsightsRouteStats_GetTotalRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsRouteStats{TotalRequestCount: &zeroValue}
+	a.GetTotalRequestCount()
+	a = &APIInsightsRouteStats{}
+	a.GetTotalRequestCount()
+	a = nil
+	a.GetTotalRequestCount()
+}
+
+func TestAPIInsightsSubjectStats_GetLastRateLimitedTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &APIInsightsSubjectStats{LastRateLimitedTimestamp: &zeroValue}
+	a.GetLastRateLimitedTimestamp()
+	a = &APIInsightsSubjectStats{}
+	a.GetLastRateLimitedTimestamp()
+	a = nil
+	a.GetLastRateLimitedTimestamp()
+}
+
+func TestAPIInsightsSubjectStats_GetLastRequestTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &APIInsightsSubjectStats{LastRequestTimestamp: &zeroValue}
+	a.GetLastRequestTimestamp()
+	a = &APIInsightsSubjectStats{}
+	a.GetLastRequestTimestamp()
+	a = nil
+	a.GetLastRequestTimestamp()
+}
+
+func TestAPIInsightsSubjectStats_GetRateLimitedRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsSubjectStats{RateLimitedRequestCount: &zeroValue}
+	a.GetRateLimitedRequestCount()
+	a = &APIInsightsSubjectStats{}
+	a.GetRateLimitedRequestCount()
+	a = nil
+	a.GetRateLimitedRequestCount()
+}
+
+func TestAPIInsightsSubjectStats_GetSubjectID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsSubjectStats{SubjectID: &zeroValue}
+	a.GetSubjectID()
+	a = &APIInsightsSubjectStats{}
+	a.GetSubjectID()
+	a = nil
+	a.GetSubjectID()
+}
+
+func TestAPIInsightsSubjectStats_GetSubjectName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &APIInsightsSubjectStats{SubjectName: &zeroValue}
+	a.GetSubjectName()
+	a = &APIInsightsSubjectStats{}
+	a.GetSubjectName()
+	a = nil
+	a.GetSubjectName()
+}
+
+func TestAPIInsightsSubjectStats_GetSubjectType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &APIInsightsSubjectStats{SubjectType: &zeroValue}
+	a.GetSubjectType()
+	a = &APIInsightsSubjectStats{}
+	a.GetSubjectType()
+	a = nil
+	a.GetSubjectType()
+}
+
+func TestAPIInsightsSubjectStats_GetTotalRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsSubjectStats{TotalRequestCount: &zeroValue}
+	a.GetTotalRequestCount()
+	a = &APIInsightsSubjectStats{}
+	a.GetTotalRequestCount()
+	a = nil
+	a.GetTotalRequestCount()
+}
+
+func TestAPIInsightsSummaryStats_GetRateLimitedRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsSummaryStats{RateLimitedRequestCount: &zeroValue}
+	a.GetRateLimitedRequestCount()
+	a = &APIInsightsSummaryStats{}
+	a.GetRateLimitedRequestCount()
+	a = nil
+	a.GetRateLimitedRequestCount()
+}
+
+func TestAPIInsightsSummaryStats_GetTotalRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsSummaryStats{TotalRequestCount: &zeroValue}
+	a.GetTotalRequestCount()
+	a = &APIInsightsSummaryStats{}
+	a.GetTotalRequestCount()
+	a = nil
+	a.GetTotalRequestCount()
+}
+
+func TestAPIInsightsSummaryStatsOptions_GetMaxTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	a := &APIInsightsSummaryStatsOptions{MaxTimestamp: &zeroValue}
+	a.GetMaxTimestamp()
+	a = &APIInsightsSummaryStatsOptions{}
+	a.GetMaxTimestamp()
+	a = nil
+	a.GetMaxTimestamp()
+}
+
+func TestAPIInsightsSummaryStatsOptions_GetMinTimestamp(tt *testing.T) {
+	tt.Parallel()
+	a := &APIInsightsSummaryStatsOptions{}
+	a.GetMinTimestamp()
+	a = nil
+	a.GetMinTimestamp()
+}
+
+func TestAPIInsightsTimeStats_GetRateLimitedRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsTimeStats{RateLimitedRequestCount: &zeroValue}
+	a.GetRateLimitedRequestCount()
+	a = &APIInsightsTimeStats{}
+	a.GetRateLimitedRequestCount()
+	a = nil
+	a.GetRateLimitedRequestCount()
+}
+
+func TestAPIInsightsTimeStats_GetTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &APIInsightsTimeStats{Timestamp: &zeroValue}
+	a.GetTimestamp()
+	a = &APIInsightsTimeStats{}
+	a.GetTimestamp()
+	a = nil
+	a.GetTimestamp()
+}
+
+func TestAPIInsightsTimeStats_GetTotalRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsTimeStats{TotalRequestCount: &zeroValue}
+	a.GetTotalRequestCount()
+	a = &APIInsightsTimeStats{}
+	a.GetTotalRequestCount()
+	a = nil
+	a.GetTotalRequestCount()
+}
+
+func TestAPIInsightsTimeStatsOptions_GetMaxTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	a := &APIInsightsTimeStatsOptions{MaxTimestamp: &zeroValue}
+	a.GetMaxTimestamp()
+	a = &APIInsightsTimeStatsOptions{}
+	a.GetMaxTimestamp()
+	a = nil
+	a.GetMaxTimestamp()
+}
+
+func TestAPIInsightsTimeStatsOptions_GetMinTimestamp(tt *testing.T) {
+	tt.Parallel()
+	a := &APIInsightsTimeStatsOptions{}
+	a.GetMinTimestamp()
+	a = nil
+	a.GetMinTimestamp()
+}
+
+func TestAPIInsightsTimeStatsOptions_GetTimestampIncrement(tt *testing.T) {
+	tt.Parallel()
+	a := &APIInsightsTimeStatsOptions{}
+	a.GetTimestampIncrement()
+	a = nil
+	a.GetTimestampIncrement()
+}
+
+func TestAPIInsightsUserStats_GetActorID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsUserStats{ActorID: &zeroValue}
+	a.GetActorID()
+	a = &APIInsightsUserStats{}
+	a.GetActorID()
+	a = nil
+	a.GetActorID()
+}
+
+func TestAPIInsightsUserStats_GetActorName(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &APIInsightsUserStats{ActorName: &zeroValue}
+	a.GetActorName()
+	a = &APIInsightsUserStats{}
+	a.GetActorName()
+	a = nil
+	a.GetActorName()
+}
+
+func TestAPIInsightsUserStats_GetActorType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	a := &APIInsightsUserStats{ActorType: &zeroValue}
+	a.GetActorType()
+	a = &APIInsightsUserStats{}
+	a.GetActorType()
+	a = nil
+	a.GetActorType()
+}
+
+func TestAPIInsightsUserStats_GetIntegrationID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsUserStats{IntegrationID: &zeroValue}
+	a.GetIntegrationID()
+	a = &APIInsightsUserStats{}
+	a.GetIntegrationID()
+	a = nil
+	a.GetIntegrationID()
+}
+
+func TestAPIInsightsUserStats_GetLastRateLimitedTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &APIInsightsUserStats{LastRateLimitedTimestamp: &zeroValue}
+	a.GetLastRateLimitedTimestamp()
+	a = &APIInsightsUserStats{}
+	a.GetLastRateLimitedTimestamp()
+	a = nil
+	a.GetLastRateLimitedTimestamp()
+}
+
+func TestAPIInsightsUserStats_GetLastRequestTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue Timestamp
+	a := &APIInsightsUserStats{LastRequestTimestamp: &zeroValue}
+	a.GetLastRequestTimestamp()
+	a = &APIInsightsUserStats{}
+	a.GetLastRequestTimestamp()
+	a = nil
+	a.GetLastRequestTimestamp()
+}
+
+func TestAPIInsightsUserStats_GetOAuthApplicationID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsUserStats{OAuthApplicationID: &zeroValue}
+	a.GetOAuthApplicationID()
+	a = &APIInsightsUserStats{}
+	a.GetOAuthApplicationID()
+	a = nil
+	a.GetOAuthApplicationID()
+}
+
+func TestAPIInsightsUserStats_GetRateLimitedRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsUserStats{RateLimitedRequestCount: &zeroValue}
+	a.GetRateLimitedRequestCount()
+	a = &APIInsightsUserStats{}
+	a.GetRateLimitedRequestCount()
+	a = nil
+	a.GetRateLimitedRequestCount()
+}
+
+func TestAPIInsightsUserStats_GetTotalRequestCount(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	a := &APIInsightsUserStats{TotalRequestCount: &zeroValue}
+	a.GetTotalRequestCount()
+	a = &APIInsightsUserStats{}
+	a.GetTotalRequestCount()
+	a = nil
+	a.GetTotalRequestCount()
+}
+
 func TestAPIMeta_GetActions(tt *testing.T) {
 	tt.Parallel()
 	zeroValue := []string{}
@@ -32509,6 +32852,144 @@ func TestListAllIssuesOptions_GetState(tt *testing.T) {
 	l.GetState()
 	l = nil
 	l.GetState()
+}
+
+func TestListAPIInsightsRouteStatsByActorOptions_GetAPIRouteSubstring(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsRouteStatsByActorOptions{}
+	l.GetAPIRouteSubstring()
+	l = nil
+	l.GetAPIRouteSubstring()
+}
+
+func TestListAPIInsightsRouteStatsByActorOptions_GetDirection(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsRouteStatsByActorOptions{}
+	l.GetDirection()
+	l = nil
+	l.GetDirection()
+}
+
+func TestListAPIInsightsRouteStatsByActorOptions_GetMaxTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	l := &ListAPIInsightsRouteStatsByActorOptions{MaxTimestamp: &zeroValue}
+	l.GetMaxTimestamp()
+	l = &ListAPIInsightsRouteStatsByActorOptions{}
+	l.GetMaxTimestamp()
+	l = nil
+	l.GetMaxTimestamp()
+}
+
+func TestListAPIInsightsRouteStatsByActorOptions_GetMinTimestamp(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsRouteStatsByActorOptions{}
+	l.GetMinTimestamp()
+	l = nil
+	l.GetMinTimestamp()
+}
+
+func TestListAPIInsightsRouteStatsByActorOptions_GetSort(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	l := &ListAPIInsightsRouteStatsByActorOptions{Sort: zeroValue}
+	l.GetSort()
+	l = &ListAPIInsightsRouteStatsByActorOptions{}
+	l.GetSort()
+	l = nil
+	l.GetSort()
+}
+
+func TestListAPIInsightsSubjectStatsOptions_GetDirection(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsSubjectStatsOptions{}
+	l.GetDirection()
+	l = nil
+	l.GetDirection()
+}
+
+func TestListAPIInsightsSubjectStatsOptions_GetMaxTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	l := &ListAPIInsightsSubjectStatsOptions{MaxTimestamp: &zeroValue}
+	l.GetMaxTimestamp()
+	l = &ListAPIInsightsSubjectStatsOptions{}
+	l.GetMaxTimestamp()
+	l = nil
+	l.GetMaxTimestamp()
+}
+
+func TestListAPIInsightsSubjectStatsOptions_GetMinTimestamp(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsSubjectStatsOptions{}
+	l.GetMinTimestamp()
+	l = nil
+	l.GetMinTimestamp()
+}
+
+func TestListAPIInsightsSubjectStatsOptions_GetSort(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	l := &ListAPIInsightsSubjectStatsOptions{Sort: zeroValue}
+	l.GetSort()
+	l = &ListAPIInsightsSubjectStatsOptions{}
+	l.GetSort()
+	l = nil
+	l.GetSort()
+}
+
+func TestListAPIInsightsSubjectStatsOptions_GetSubjectNameSubstring(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsSubjectStatsOptions{}
+	l.GetSubjectNameSubstring()
+	l = nil
+	l.GetSubjectNameSubstring()
+}
+
+func TestListAPIInsightsUserStatsOptions_GetActorNameSubstring(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsUserStatsOptions{}
+	l.GetActorNameSubstring()
+	l = nil
+	l.GetActorNameSubstring()
+}
+
+func TestListAPIInsightsUserStatsOptions_GetDirection(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsUserStatsOptions{}
+	l.GetDirection()
+	l = nil
+	l.GetDirection()
+}
+
+func TestListAPIInsightsUserStatsOptions_GetMaxTimestamp(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue time.Time
+	l := &ListAPIInsightsUserStatsOptions{MaxTimestamp: &zeroValue}
+	l.GetMaxTimestamp()
+	l = &ListAPIInsightsUserStatsOptions{}
+	l.GetMaxTimestamp()
+	l = nil
+	l.GetMaxTimestamp()
+}
+
+func TestListAPIInsightsUserStatsOptions_GetMinTimestamp(tt *testing.T) {
+	tt.Parallel()
+	l := &ListAPIInsightsUserStatsOptions{}
+	l.GetMinTimestamp()
+	l = nil
+	l.GetMinTimestamp()
+}
+
+func TestListAPIInsightsUserStatsOptions_GetSort(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	l := &ListAPIInsightsUserStatsOptions{Sort: zeroValue}
+	l.GetSort()
+	l = &ListAPIInsightsUserStatsOptions{}
+	l.GetSort()
+	l = nil
+	l.GetSort()
 }
 
 func TestListArtifactsOptions_GetName(tt *testing.T) {

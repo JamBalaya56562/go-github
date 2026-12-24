@@ -2190,6 +2190,262 @@ func (a *AnnouncementBanner) GetUserDismissible() bool {
 	return *a.UserDismissible
 }
 
+// GetAPIRoute returns the APIRoute field if it's non-nil, zero value otherwise.
+func (a *APIInsightsRouteStats) GetAPIRoute() string {
+	if a == nil || a.APIRoute == nil {
+		return ""
+	}
+	return *a.APIRoute
+}
+
+// GetHTTPMethod returns the HTTPMethod field if it's non-nil, zero value otherwise.
+func (a *APIInsightsRouteStats) GetHTTPMethod() string {
+	if a == nil || a.HTTPMethod == nil {
+		return ""
+	}
+	return *a.HTTPMethod
+}
+
+// GetLastRateLimitedTimestamp returns the LastRateLimitedTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsRouteStats) GetLastRateLimitedTimestamp() Timestamp {
+	if a == nil || a.LastRateLimitedTimestamp == nil {
+		return Timestamp{}
+	}
+	return *a.LastRateLimitedTimestamp
+}
+
+// GetLastRequestTimestamp returns the LastRequestTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsRouteStats) GetLastRequestTimestamp() Timestamp {
+	if a == nil || a.LastRequestTimestamp == nil {
+		return Timestamp{}
+	}
+	return *a.LastRequestTimestamp
+}
+
+// GetRateLimitedRequestCount returns the RateLimitedRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsRouteStats) GetRateLimitedRequestCount() int64 {
+	if a == nil || a.RateLimitedRequestCount == nil {
+		return 0
+	}
+	return *a.RateLimitedRequestCount
+}
+
+// GetTotalRequestCount returns the TotalRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsRouteStats) GetTotalRequestCount() int64 {
+	if a == nil || a.TotalRequestCount == nil {
+		return 0
+	}
+	return *a.TotalRequestCount
+}
+
+// GetLastRateLimitedTimestamp returns the LastRateLimitedTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSubjectStats) GetLastRateLimitedTimestamp() Timestamp {
+	if a == nil || a.LastRateLimitedTimestamp == nil {
+		return Timestamp{}
+	}
+	return *a.LastRateLimitedTimestamp
+}
+
+// GetLastRequestTimestamp returns the LastRequestTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSubjectStats) GetLastRequestTimestamp() Timestamp {
+	if a == nil || a.LastRequestTimestamp == nil {
+		return Timestamp{}
+	}
+	return *a.LastRequestTimestamp
+}
+
+// GetRateLimitedRequestCount returns the RateLimitedRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSubjectStats) GetRateLimitedRequestCount() int64 {
+	if a == nil || a.RateLimitedRequestCount == nil {
+		return 0
+	}
+	return *a.RateLimitedRequestCount
+}
+
+// GetSubjectID returns the SubjectID field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSubjectStats) GetSubjectID() int64 {
+	if a == nil || a.SubjectID == nil {
+		return 0
+	}
+	return *a.SubjectID
+}
+
+// GetSubjectName returns the SubjectName field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSubjectStats) GetSubjectName() string {
+	if a == nil || a.SubjectName == nil {
+		return ""
+	}
+	return *a.SubjectName
+}
+
+// GetSubjectType returns the SubjectType field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSubjectStats) GetSubjectType() string {
+	if a == nil || a.SubjectType == nil {
+		return ""
+	}
+	return *a.SubjectType
+}
+
+// GetTotalRequestCount returns the TotalRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSubjectStats) GetTotalRequestCount() int64 {
+	if a == nil || a.TotalRequestCount == nil {
+		return 0
+	}
+	return *a.TotalRequestCount
+}
+
+// GetRateLimitedRequestCount returns the RateLimitedRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSummaryStats) GetRateLimitedRequestCount() int64 {
+	if a == nil || a.RateLimitedRequestCount == nil {
+		return 0
+	}
+	return *a.RateLimitedRequestCount
+}
+
+// GetTotalRequestCount returns the TotalRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSummaryStats) GetTotalRequestCount() int64 {
+	if a == nil || a.TotalRequestCount == nil {
+		return 0
+	}
+	return *a.TotalRequestCount
+}
+
+// GetMaxTimestamp returns the MaxTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsSummaryStatsOptions) GetMaxTimestamp() time.Time {
+	if a == nil || a.MaxTimestamp == nil {
+		return time.Time{}
+	}
+	return *a.MaxTimestamp
+}
+
+// GetMinTimestamp returns the MinTimestamp field.
+func (a *APIInsightsSummaryStatsOptions) GetMinTimestamp() time.Time {
+	if a == nil {
+		return time.Time{}
+	}
+	return a.MinTimestamp
+}
+
+// GetRateLimitedRequestCount returns the RateLimitedRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsTimeStats) GetRateLimitedRequestCount() int64 {
+	if a == nil || a.RateLimitedRequestCount == nil {
+		return 0
+	}
+	return *a.RateLimitedRequestCount
+}
+
+// GetTimestamp returns the Timestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsTimeStats) GetTimestamp() Timestamp {
+	if a == nil || a.Timestamp == nil {
+		return Timestamp{}
+	}
+	return *a.Timestamp
+}
+
+// GetTotalRequestCount returns the TotalRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsTimeStats) GetTotalRequestCount() int64 {
+	if a == nil || a.TotalRequestCount == nil {
+		return 0
+	}
+	return *a.TotalRequestCount
+}
+
+// GetMaxTimestamp returns the MaxTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsTimeStatsOptions) GetMaxTimestamp() time.Time {
+	if a == nil || a.MaxTimestamp == nil {
+		return time.Time{}
+	}
+	return *a.MaxTimestamp
+}
+
+// GetMinTimestamp returns the MinTimestamp field.
+func (a *APIInsightsTimeStatsOptions) GetMinTimestamp() time.Time {
+	if a == nil {
+		return time.Time{}
+	}
+	return a.MinTimestamp
+}
+
+// GetTimestampIncrement returns the TimestampIncrement field.
+func (a *APIInsightsTimeStatsOptions) GetTimestampIncrement() string {
+	if a == nil {
+		return ""
+	}
+	return a.TimestampIncrement
+}
+
+// GetActorID returns the ActorID field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetActorID() int64 {
+	if a == nil || a.ActorID == nil {
+		return 0
+	}
+	return *a.ActorID
+}
+
+// GetActorName returns the ActorName field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetActorName() string {
+	if a == nil || a.ActorName == nil {
+		return ""
+	}
+	return *a.ActorName
+}
+
+// GetActorType returns the ActorType field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetActorType() string {
+	if a == nil || a.ActorType == nil {
+		return ""
+	}
+	return *a.ActorType
+}
+
+// GetIntegrationID returns the IntegrationID field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetIntegrationID() int64 {
+	if a == nil || a.IntegrationID == nil {
+		return 0
+	}
+	return *a.IntegrationID
+}
+
+// GetLastRateLimitedTimestamp returns the LastRateLimitedTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetLastRateLimitedTimestamp() Timestamp {
+	if a == nil || a.LastRateLimitedTimestamp == nil {
+		return Timestamp{}
+	}
+	return *a.LastRateLimitedTimestamp
+}
+
+// GetLastRequestTimestamp returns the LastRequestTimestamp field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetLastRequestTimestamp() Timestamp {
+	if a == nil || a.LastRequestTimestamp == nil {
+		return Timestamp{}
+	}
+	return *a.LastRequestTimestamp
+}
+
+// GetOAuthApplicationID returns the OAuthApplicationID field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetOAuthApplicationID() int64 {
+	if a == nil || a.OAuthApplicationID == nil {
+		return 0
+	}
+	return *a.OAuthApplicationID
+}
+
+// GetRateLimitedRequestCount returns the RateLimitedRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetRateLimitedRequestCount() int64 {
+	if a == nil || a.RateLimitedRequestCount == nil {
+		return 0
+	}
+	return *a.RateLimitedRequestCount
+}
+
+// GetTotalRequestCount returns the TotalRequestCount field if it's non-nil, zero value otherwise.
+func (a *APIInsightsUserStats) GetTotalRequestCount() int64 {
+	if a == nil || a.TotalRequestCount == nil {
+		return 0
+	}
+	return *a.TotalRequestCount
+}
+
 // GetActions returns the Actions slice if it's non-nil, nil otherwise.
 func (a *APIMeta) GetActions() []string {
 	if a == nil || a.Actions == nil {
@@ -26028,6 +26284,126 @@ func (l *ListAllIssuesOptions) GetState() string {
 		return ""
 	}
 	return l.State
+}
+
+// GetAPIRouteSubstring returns the APIRouteSubstring field.
+func (l *ListAPIInsightsRouteStatsByActorOptions) GetAPIRouteSubstring() string {
+	if l == nil {
+		return ""
+	}
+	return l.APIRouteSubstring
+}
+
+// GetDirection returns the Direction field.
+func (l *ListAPIInsightsRouteStatsByActorOptions) GetDirection() string {
+	if l == nil {
+		return ""
+	}
+	return l.Direction
+}
+
+// GetMaxTimestamp returns the MaxTimestamp field if it's non-nil, zero value otherwise.
+func (l *ListAPIInsightsRouteStatsByActorOptions) GetMaxTimestamp() time.Time {
+	if l == nil || l.MaxTimestamp == nil {
+		return time.Time{}
+	}
+	return *l.MaxTimestamp
+}
+
+// GetMinTimestamp returns the MinTimestamp field.
+func (l *ListAPIInsightsRouteStatsByActorOptions) GetMinTimestamp() time.Time {
+	if l == nil {
+		return time.Time{}
+	}
+	return l.MinTimestamp
+}
+
+// GetSort returns the Sort slice if it's non-nil, nil otherwise.
+func (l *ListAPIInsightsRouteStatsByActorOptions) GetSort() []string {
+	if l == nil || l.Sort == nil {
+		return nil
+	}
+	return l.Sort
+}
+
+// GetDirection returns the Direction field.
+func (l *ListAPIInsightsSubjectStatsOptions) GetDirection() string {
+	if l == nil {
+		return ""
+	}
+	return l.Direction
+}
+
+// GetMaxTimestamp returns the MaxTimestamp field if it's non-nil, zero value otherwise.
+func (l *ListAPIInsightsSubjectStatsOptions) GetMaxTimestamp() time.Time {
+	if l == nil || l.MaxTimestamp == nil {
+		return time.Time{}
+	}
+	return *l.MaxTimestamp
+}
+
+// GetMinTimestamp returns the MinTimestamp field.
+func (l *ListAPIInsightsSubjectStatsOptions) GetMinTimestamp() time.Time {
+	if l == nil {
+		return time.Time{}
+	}
+	return l.MinTimestamp
+}
+
+// GetSort returns the Sort slice if it's non-nil, nil otherwise.
+func (l *ListAPIInsightsSubjectStatsOptions) GetSort() []string {
+	if l == nil || l.Sort == nil {
+		return nil
+	}
+	return l.Sort
+}
+
+// GetSubjectNameSubstring returns the SubjectNameSubstring field.
+func (l *ListAPIInsightsSubjectStatsOptions) GetSubjectNameSubstring() string {
+	if l == nil {
+		return ""
+	}
+	return l.SubjectNameSubstring
+}
+
+// GetActorNameSubstring returns the ActorNameSubstring field.
+func (l *ListAPIInsightsUserStatsOptions) GetActorNameSubstring() string {
+	if l == nil {
+		return ""
+	}
+	return l.ActorNameSubstring
+}
+
+// GetDirection returns the Direction field.
+func (l *ListAPIInsightsUserStatsOptions) GetDirection() string {
+	if l == nil {
+		return ""
+	}
+	return l.Direction
+}
+
+// GetMaxTimestamp returns the MaxTimestamp field if it's non-nil, zero value otherwise.
+func (l *ListAPIInsightsUserStatsOptions) GetMaxTimestamp() time.Time {
+	if l == nil || l.MaxTimestamp == nil {
+		return time.Time{}
+	}
+	return *l.MaxTimestamp
+}
+
+// GetMinTimestamp returns the MinTimestamp field.
+func (l *ListAPIInsightsUserStatsOptions) GetMinTimestamp() time.Time {
+	if l == nil {
+		return time.Time{}
+	}
+	return l.MinTimestamp
+}
+
+// GetSort returns the Sort slice if it's non-nil, nil otherwise.
+func (l *ListAPIInsightsUserStatsOptions) GetSort() []string {
+	if l == nil || l.Sort == nil {
+		return nil
+	}
+	return l.Sort
 }
 
 // GetName returns the Name field if it's non-nil, zero value otherwise.
