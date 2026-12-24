@@ -18464,6 +18464,39 @@ func TestCreateOrgInvitationRequest_GetTeamIDs(tt *testing.T) {
 	c.GetTeamIDs()
 }
 
+func TestCreateOrUpdateExternalCustomPropertyRepoValuesRequest_GetRepositoryValues(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*ExternalCustomPropertyRepoValue{}
+	c := &CreateOrUpdateExternalCustomPropertyRepoValuesRequest{RepositoryValues: zeroValue}
+	c.GetRepositoryValues()
+	c = &CreateOrUpdateExternalCustomPropertyRepoValuesRequest{}
+	c.GetRepositoryValues()
+	c = nil
+	c.GetRepositoryValues()
+}
+
+func TestCreateOrUpdateExternalCustomPropertyValuesRequest_GetProperties(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []*CustomPropertyValue{}
+	c := &CreateOrUpdateExternalCustomPropertyValuesRequest{Properties: zeroValue}
+	c.GetProperties()
+	c = &CreateOrUpdateExternalCustomPropertyValuesRequest{}
+	c.GetProperties()
+	c = nil
+	c.GetProperties()
+}
+
+func TestCreateOrUpdateExternalCustomPropertyValuesRequest_GetRepositoryNames(tt *testing.T) {
+	tt.Parallel()
+	zeroValue := []string{}
+	c := &CreateOrUpdateExternalCustomPropertyValuesRequest{RepositoryNames: zeroValue}
+	c.GetRepositoryNames()
+	c = &CreateOrUpdateExternalCustomPropertyValuesRequest{}
+	c.GetRepositoryNames()
+	c = nil
+	c.GetRepositoryNames()
+}
+
 func TestCreatePagesDeploymentRequest_GetArtifactID(tt *testing.T) {
 	tt.Parallel()
 	var zeroValue int64
@@ -26402,6 +26435,49 @@ func TestEvent_GetType(tt *testing.T) {
 	e.GetType()
 	e = nil
 	e.GetType()
+}
+
+func TestExternalCustomProperty_GetPropertyName(tt *testing.T) {
+	tt.Parallel()
+	e := &ExternalCustomProperty{}
+	e.GetPropertyName()
+	e = nil
+	e.GetPropertyName()
+}
+
+func TestExternalCustomPropertyInstallation_GetDisplayName(tt *testing.T) {
+	tt.Parallel()
+	e := &ExternalCustomPropertyInstallation{}
+	e.GetDisplayName()
+	e = nil
+	e.GetDisplayName()
+}
+
+func TestExternalCustomPropertyInstallation_GetInstallation(tt *testing.T) {
+	tt.Parallel()
+	e := &ExternalCustomPropertyInstallation{}
+	e.GetInstallation()
+	e = nil
+	e.GetInstallation()
+}
+
+func TestExternalCustomPropertyRepoValue_GetRepositoryName(tt *testing.T) {
+	tt.Parallel()
+	e := &ExternalCustomPropertyRepoValue{}
+	e.GetRepositoryName()
+	e = nil
+	e.GetRepositoryName()
+}
+
+func TestExternalCustomPropertyRepoValue_GetValue(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	e := &ExternalCustomPropertyRepoValue{Value: &zeroValue}
+	e.GetValue()
+	e = &ExternalCustomPropertyRepoValue{}
+	e.GetValue()
+	e = nil
+	e.GetValue()
 }
 
 func TestExternalGroup_GetGroupID(tt *testing.T) {
@@ -49659,6 +49735,25 @@ func TestReferencedWorkflow_GetSHA(tt *testing.T) {
 	r.GetSHA()
 	r = nil
 	r.GetSHA()
+}
+
+func TestRegisterExternalCustomPropertyInstallationRequest_GetDisplayName(tt *testing.T) {
+	tt.Parallel()
+	r := &RegisterExternalCustomPropertyInstallationRequest{}
+	r.GetDisplayName()
+	r = nil
+	r.GetDisplayName()
+}
+
+func TestRegisterExternalCustomPropertyInstallationRequest_GetInstallationID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	r := &RegisterExternalCustomPropertyInstallationRequest{InstallationID: &zeroValue}
+	r.GetInstallationID()
+	r = &RegisterExternalCustomPropertyInstallationRequest{}
+	r.GetInstallationID()
+	r = nil
+	r.GetInstallationID()
 }
 
 func TestRegistrationToken_GetExpiresAt(tt *testing.T) {

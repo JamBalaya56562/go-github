@@ -14734,6 +14734,30 @@ func (c *CreateOrgInvitationRequest) GetTeamIDs() []int64 {
 	return c.TeamIDs
 }
 
+// GetRepositoryValues returns the RepositoryValues slice if it's non-nil, nil otherwise.
+func (c *CreateOrUpdateExternalCustomPropertyRepoValuesRequest) GetRepositoryValues() []*ExternalCustomPropertyRepoValue {
+	if c == nil || c.RepositoryValues == nil {
+		return nil
+	}
+	return c.RepositoryValues
+}
+
+// GetProperties returns the Properties slice if it's non-nil, nil otherwise.
+func (c *CreateOrUpdateExternalCustomPropertyValuesRequest) GetProperties() []*CustomPropertyValue {
+	if c == nil || c.Properties == nil {
+		return nil
+	}
+	return c.Properties
+}
+
+// GetRepositoryNames returns the RepositoryNames slice if it's non-nil, nil otherwise.
+func (c *CreateOrUpdateExternalCustomPropertyValuesRequest) GetRepositoryNames() []string {
+	if c == nil || c.RepositoryNames == nil {
+		return nil
+	}
+	return c.RepositoryNames
+}
+
 // GetArtifactID returns the ArtifactID field if it's non-nil, zero value otherwise.
 func (c *CreatePagesDeploymentRequest) GetArtifactID() int64 {
 	if c == nil || c.ArtifactID == nil {
@@ -21220,6 +21244,46 @@ func (e *Event) GetType() string {
 		return ""
 	}
 	return *e.Type
+}
+
+// GetPropertyName returns the PropertyName field.
+func (e *ExternalCustomProperty) GetPropertyName() string {
+	if e == nil {
+		return ""
+	}
+	return e.PropertyName
+}
+
+// GetDisplayName returns the DisplayName field.
+func (e *ExternalCustomPropertyInstallation) GetDisplayName() string {
+	if e == nil {
+		return ""
+	}
+	return e.DisplayName
+}
+
+// GetInstallation returns the Installation field.
+func (e *ExternalCustomPropertyInstallation) GetInstallation() *Installation {
+	if e == nil {
+		return nil
+	}
+	return e.Installation
+}
+
+// GetRepositoryName returns the RepositoryName field.
+func (e *ExternalCustomPropertyRepoValue) GetRepositoryName() string {
+	if e == nil {
+		return ""
+	}
+	return e.RepositoryName
+}
+
+// GetValue returns the Value field if it's non-nil, zero value otherwise.
+func (e *ExternalCustomPropertyRepoValue) GetValue() string {
+	if e == nil || e.Value == nil {
+		return ""
+	}
+	return *e.Value
 }
 
 // GetGroupID returns the GroupID field if it's non-nil, zero value otherwise.
@@ -40052,6 +40116,22 @@ func (r *ReferencedWorkflow) GetSHA() string {
 		return ""
 	}
 	return *r.SHA
+}
+
+// GetDisplayName returns the DisplayName field.
+func (r *RegisterExternalCustomPropertyInstallationRequest) GetDisplayName() string {
+	if r == nil {
+		return ""
+	}
+	return r.DisplayName
+}
+
+// GetInstallationID returns the InstallationID field if it's non-nil, zero value otherwise.
+func (r *RegisterExternalCustomPropertyInstallationRequest) GetInstallationID() int64 {
+	if r == nil || r.InstallationID == nil {
+		return 0
+	}
+	return *r.InstallationID
 }
 
 // GetExpiresAt returns the ExpiresAt field if it's non-nil, zero value otherwise.
