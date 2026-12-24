@@ -6,6 +6,7 @@
 package github
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"testing"
@@ -66,6 +67,45 @@ func TestRepositoriesService_ListAttestations(t *testing.T) {
 
 	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
 		got, resp, err := client.Repositories.ListAttestations(ctx, "o", "r", "digest", nil)
+		if got != nil {
+			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
+		}
+		return resp, err
+	})
+}
+
+func TestRepositoriesService_CreateAttestation(t *testing.T) {
+	t.Parallel()
+	client, mux, _ := setup(t)
+
+	input := CreateAttestationRequest{Bundle: json.RawMessage(`{"mediaType":"m"}`)}
+
+	mux.HandleFunc("/repos/o/r/attestations", func(w http.ResponseWriter, r *http.Request) {
+		testMethod(t, r, "POST")
+		testJSONBodyRaw(t, r, `{"bundle":{"mediaType":"m"}}`)
+		w.WriteHeader(http.StatusCreated)
+		fmt.Fprint(w, `{"id":2}`)
+	})
+
+	ctx := t.Context()
+	attestation, _, err := client.Repositories.CreateAttestation(ctx, "o", "r", input)
+	if err != nil {
+		t.Errorf("Repositories.CreateAttestation returned error: %v", err)
+	}
+
+	want := &CreateAttestationResponse{ID: new(int64(2))}
+	if diff := cmp.Diff(want, attestation); diff != "" {
+		t.Errorf("Repositories.CreateAttestation mismatch (-want +got):\n%v", diff)
+	}
+
+	const methodName = "CreateAttestation"
+	testBadOptions(t, methodName, func() (err error) {
+		_, _, err = client.Repositories.CreateAttestation(ctx, "\n", "\n", input)
+		return err
+	})
+
+	testNewRequestAndDoFailure(t, methodName, client, func() (*Response, error) {
+		got, resp, err := client.Repositories.CreateAttestation(ctx, "o", "r", input)
 		if got != nil {
 			t.Errorf("testNewRequestAndDoFailure %v = %#v, want nil", methodName, got)
 		}

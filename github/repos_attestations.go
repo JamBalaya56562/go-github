@@ -7,6 +7,7 @@ package github
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 )
 
@@ -36,4 +37,40 @@ func (s *RepositoriesService) ListAttestations(ctx context.Context, owner, repo,
 	}
 
 	return attestations, resp, nil
+}
+
+// CreateAttestationRequest represents a request to create an attestation.
+type CreateAttestationRequest struct {
+	// Bundle is the attestation's Sigstore Bundle.
+	// Refer to the sigstore bundle specification for more info:
+	// https://github.com/sigstore/protobuf-specs/blob/main/protos/sigstore_bundle.proto
+	Bundle json.RawMessage `json:"bundle"`
+}
+
+// CreateAttestationResponse represents the response when creating an attestation.
+type CreateAttestationResponse struct {
+	// ID is the ID of the attestation.
+	ID *int64 `json:"id,omitempty"`
+}
+
+// CreateAttestation creates an attestation and associates it with a repository.
+//
+// GitHub API docs: https://docs.github.com/rest/repos/attestations?apiVersion=2022-11-28#create-an-attestation
+//
+//meta:operation POST /repos/{owner}/{repo}/attestations
+func (s *RepositoriesService) CreateAttestation(ctx context.Context, owner, repo string, body CreateAttestationRequest) (*CreateAttestationResponse, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/attestations", owner, repo)
+
+	req, err := s.client.NewRequest(ctx, "POST", u, body)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var attestation *CreateAttestationResponse
+	resp, err := s.client.Do(req, &attestation)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return attestation, resp, nil
 }
