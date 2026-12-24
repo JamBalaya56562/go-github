@@ -13854,6 +13854,78 @@ func (c *CreateIssueArtifactRequest) GetType() string {
 	return *c.Type
 }
 
+// GetColor returns the Color field.
+func (c *CreateIssueFieldOption) GetColor() string {
+	if c == nil {
+		return ""
+	}
+	return c.Color
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (c *CreateIssueFieldOption) GetDescription() string {
+	if c == nil || c.Description == nil {
+		return ""
+	}
+	return *c.Description
+}
+
+// GetName returns the Name field.
+func (c *CreateIssueFieldOption) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+// GetPriority returns the Priority field.
+func (c *CreateIssueFieldOption) GetPriority() int {
+	if c == nil {
+		return 0
+	}
+	return c.Priority
+}
+
+// GetDataType returns the DataType field.
+func (c *CreateIssueFieldRequest) GetDataType() string {
+	if c == nil {
+		return ""
+	}
+	return c.DataType
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (c *CreateIssueFieldRequest) GetDescription() string {
+	if c == nil || c.Description == nil {
+		return ""
+	}
+	return *c.Description
+}
+
+// GetName returns the Name field.
+func (c *CreateIssueFieldRequest) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+// GetOptions returns the Options slice if it's non-nil, nil otherwise.
+func (c *CreateIssueFieldRequest) GetOptions() []*CreateIssueFieldOption {
+	if c == nil || c.Options == nil {
+		return nil
+	}
+	return c.Options
+}
+
+// GetVisibility returns the Visibility field if it's non-nil, zero value otherwise.
+func (c *CreateIssueFieldRequest) GetVisibility() string {
+	if c == nil || c.Visibility == nil {
+		return ""
+	}
+	return *c.Visibility
+}
+
 // GetColor returns the Color field if it's non-nil, zero value otherwise.
 func (c *CreateIssueLabelRequest) GetColor() string {
 	if c == nil || c.Color == nil {
@@ -24638,6 +24710,134 @@ func (i *IssueEvent) GetURL() string {
 	return *i.URL
 }
 
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetCreatedAt() Timestamp {
+	if i == nil || i.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.CreatedAt
+}
+
+// GetDataType returns the DataType field.
+func (i *IssueField) GetDataType() string {
+	if i == nil {
+		return ""
+	}
+	return i.DataType
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetDescription() string {
+	if i == nil || i.Description == nil {
+		return ""
+	}
+	return *i.Description
+}
+
+// GetID returns the ID field.
+func (i *IssueField) GetID() int64 {
+	if i == nil {
+		return 0
+	}
+	return i.ID
+}
+
+// GetName returns the Name field.
+func (i *IssueField) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+// GetNodeID returns the NodeID field.
+func (i *IssueField) GetNodeID() string {
+	if i == nil {
+		return ""
+	}
+	return i.NodeID
+}
+
+// GetOptions returns the Options slice if it's non-nil, nil otherwise.
+func (i *IssueField) GetOptions() []*IssueFieldOption {
+	if i == nil || i.Options == nil {
+		return nil
+	}
+	return i.Options
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetUpdatedAt() Timestamp {
+	if i == nil || i.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.UpdatedAt
+}
+
+// GetVisibility returns the Visibility field if it's non-nil, zero value otherwise.
+func (i *IssueField) GetVisibility() string {
+	if i == nil || i.Visibility == nil {
+		return ""
+	}
+	return *i.Visibility
+}
+
+// GetColor returns the Color field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetColor() string {
+	if i == nil || i.Color == nil {
+		return ""
+	}
+	return *i.Color
+}
+
+// GetCreatedAt returns the CreatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetCreatedAt() Timestamp {
+	if i == nil || i.CreatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.CreatedAt
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetDescription() string {
+	if i == nil || i.Description == nil {
+		return ""
+	}
+	return *i.Description
+}
+
+// GetID returns the ID field.
+func (i *IssueFieldOption) GetID() int64 {
+	if i == nil {
+		return 0
+	}
+	return i.ID
+}
+
+// GetName returns the Name field.
+func (i *IssueFieldOption) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+// GetPriority returns the Priority field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetPriority() int {
+	if i == nil || i.Priority == nil {
+		return 0
+	}
+	return *i.Priority
+}
+
+// GetUpdatedAt returns the UpdatedAt field if it's non-nil, zero value otherwise.
+func (i *IssueFieldOption) GetUpdatedAt() Timestamp {
+	if i == nil || i.UpdatedAt == nil {
+		return Timestamp{}
+	}
+	return *i.UpdatedAt
+}
+
 // GetDataType returns the DataType field.
 func (i *IssueFieldValue) GetDataType() string {
 	if i == nil {
@@ -24652,6 +24852,22 @@ func (i *IssueFieldValue) GetIssueFieldID() int64 {
 		return 0
 	}
 	return i.IssueFieldID
+}
+
+// GetIssueFieldName returns the IssueFieldName field if it's non-nil, zero value otherwise.
+func (i *IssueFieldValue) GetIssueFieldName() string {
+	if i == nil || i.IssueFieldName == nil {
+		return ""
+	}
+	return *i.IssueFieldName
+}
+
+// GetMultiSelectOptions returns the MultiSelectOptions slice if it's non-nil, nil otherwise.
+func (i *IssueFieldValue) GetMultiSelectOptions() []*IssueFieldValueMultiSelectOption {
+	if i == nil || i.MultiSelectOptions == nil {
+		return nil
+	}
+	return i.MultiSelectOptions
 }
 
 // GetNodeID returns the NodeID field.
@@ -24679,6 +24895,30 @@ func (i *IssueFieldValue) GetValue() any {
 }
 
 // GetColor returns the Color field.
+func (i *IssueFieldValueMultiSelectOption) GetColor() string {
+	if i == nil {
+		return ""
+	}
+	return i.Color
+}
+
+// GetID returns the ID field.
+func (i *IssueFieldValueMultiSelectOption) GetID() int64 {
+	if i == nil {
+		return 0
+	}
+	return i.ID
+}
+
+// GetName returns the Name field.
+func (i *IssueFieldValueMultiSelectOption) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+// GetColor returns the Color field.
 func (i *IssueFieldValueSingleSelectOption) GetColor() string {
 	if i == nil {
 		return ""
@@ -24700,6 +24940,14 @@ func (i *IssueFieldValueSingleSelectOption) GetName() string {
 		return ""
 	}
 	return i.Name
+}
+
+// GetIssueFieldValues returns the IssueFieldValues slice if it's non-nil, nil otherwise.
+func (i *IssueFieldValuesRequest) GetIssueFieldValues() []*IssueRequestFieldValue {
+	if i == nil || i.IssueFieldValues == nil {
+		return nil
+	}
+	return i.IssueFieldValues
 }
 
 // GetAssignee returns the Assignee field if it's non-nil, zero value otherwise.
@@ -48764,6 +49012,78 @@ func (u *UpdateIssueArtifactRequest) GetName() string {
 		return ""
 	}
 	return *u.Name
+}
+
+// GetColor returns the Color field.
+func (u *UpdateIssueFieldOption) GetColor() string {
+	if u == nil {
+		return ""
+	}
+	return u.Color
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldOption) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldOption) GetID() int64 {
+	if u == nil || u.ID == nil {
+		return 0
+	}
+	return *u.ID
+}
+
+// GetName returns the Name field.
+func (u *UpdateIssueFieldOption) GetName() string {
+	if u == nil {
+		return ""
+	}
+	return u.Name
+}
+
+// GetPriority returns the Priority field.
+func (u *UpdateIssueFieldOption) GetPriority() int {
+	if u == nil {
+		return 0
+	}
+	return u.Priority
+}
+
+// GetDescription returns the Description field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldRequest) GetDescription() string {
+	if u == nil || u.Description == nil {
+		return ""
+	}
+	return *u.Description
+}
+
+// GetName returns the Name field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldRequest) GetName() string {
+	if u == nil || u.Name == nil {
+		return ""
+	}
+	return *u.Name
+}
+
+// GetOptions returns the Options slice if it's non-nil, nil otherwise.
+func (u *UpdateIssueFieldRequest) GetOptions() []*UpdateIssueFieldOption {
+	if u == nil || u.Options == nil {
+		return nil
+	}
+	return u.Options
+}
+
+// GetVisibility returns the Visibility field if it's non-nil, zero value otherwise.
+func (u *UpdateIssueFieldRequest) GetVisibility() string {
+	if u == nil || u.Visibility == nil {
+		return ""
+	}
+	return *u.Visibility
 }
 
 // GetColor returns the Color field if it's non-nil, zero value otherwise.

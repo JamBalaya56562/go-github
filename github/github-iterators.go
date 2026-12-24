@@ -4588,6 +4588,38 @@ func (s *IssuesService) ListIssueEventsIter(ctx context.Context, owner string, r
 	}
 }
 
+// ListIssueFieldValuesIter returns an iterator that paginates through all results of ListIssueFieldValues.
+func (s *IssuesService) ListIssueFieldValuesIter(ctx context.Context, owner string, repo string, issueNumber int64, opts *ListOptions) iter.Seq2[*IssueFieldValue, error] {
+	return func(yield func(*IssueFieldValue, error) bool) {
+		// Create a copy of opts to avoid mutating the caller's struct
+		opts := opts
+		if opts == nil {
+			opts = &ListOptions{}
+		} else {
+			opts = new(*opts)
+		}
+
+		for {
+			results, resp, err := s.ListIssueFieldValues(ctx, owner, repo, issueNumber, opts)
+			if err != nil {
+				yield(nil, err)
+				return
+			}
+
+			for _, item := range results {
+				if !yield(item, nil) {
+					return
+				}
+			}
+
+			if resp.NextPage == 0 {
+				break
+			}
+			opts.Page = resp.NextPage
+		}
+	}
+}
+
 // ListIssueTimelineIter returns an iterator that paginates through all results of ListIssueTimeline.
 func (s *IssuesService) ListIssueTimelineIter(ctx context.Context, owner string, repo string, number int, opts *ListOptions) iter.Seq2[*Timeline, error] {
 	return func(yield func(*Timeline, error) bool) {
