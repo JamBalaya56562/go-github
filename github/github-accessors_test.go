@@ -52565,6 +52565,60 @@ func TestRulesetReviewer_GetType(tt *testing.T) {
 	r.GetType()
 }
 
+func TestRulesetVersion_GetActor(tt *testing.T) {
+	tt.Parallel()
+	r := &RulesetVersion{}
+	r.GetActor()
+	r = nil
+	r.GetActor()
+}
+
+func TestRulesetVersion_GetState(tt *testing.T) {
+	tt.Parallel()
+	r := &RulesetVersion{}
+	r.GetState()
+	r = nil
+	r.GetState()
+}
+
+func TestRulesetVersion_GetUpdatedAt(tt *testing.T) {
+	tt.Parallel()
+	r := &RulesetVersion{}
+	r.GetUpdatedAt()
+	r = nil
+	r.GetUpdatedAt()
+}
+
+func TestRulesetVersion_GetVersionID(tt *testing.T) {
+	tt.Parallel()
+	r := &RulesetVersion{}
+	r.GetVersionID()
+	r = nil
+	r.GetVersionID()
+}
+
+func TestRulesetVersionActor_GetID(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue int64
+	r := &RulesetVersionActor{ID: &zeroValue}
+	r.GetID()
+	r = &RulesetVersionActor{}
+	r.GetID()
+	r = nil
+	r.GetID()
+}
+
+func TestRulesetVersionActor_GetType(tt *testing.T) {
+	tt.Parallel()
+	var zeroValue string
+	r := &RulesetVersionActor{Type: &zeroValue}
+	r.GetType()
+	r = &RulesetVersionActor{}
+	r.GetType()
+	r = nil
+	r.GetType()
+}
+
 func TestRuleStatusCheck_GetContext(tt *testing.T) {
 	tt.Parallel()
 	r := &RuleStatusCheck{}

@@ -42286,6 +42286,54 @@ func (r *RulesetReviewer) GetType() *RulesetReviewerType {
 	return r.Type
 }
 
+// GetActor returns the Actor field.
+func (r *RulesetVersion) GetActor() RulesetVersionActor {
+	if r == nil {
+		return RulesetVersionActor{}
+	}
+	return r.Actor
+}
+
+// GetState returns the State field.
+func (r *RulesetVersion) GetState() *RepositoryRuleset {
+	if r == nil {
+		return nil
+	}
+	return r.State
+}
+
+// GetUpdatedAt returns the UpdatedAt field.
+func (r *RulesetVersion) GetUpdatedAt() Timestamp {
+	if r == nil {
+		return Timestamp{}
+	}
+	return r.UpdatedAt
+}
+
+// GetVersionID returns the VersionID field.
+func (r *RulesetVersion) GetVersionID() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.VersionID
+}
+
+// GetID returns the ID field if it's non-nil, zero value otherwise.
+func (r *RulesetVersionActor) GetID() int64 {
+	if r == nil || r.ID == nil {
+		return 0
+	}
+	return *r.ID
+}
+
+// GetType returns the Type field if it's non-nil, zero value otherwise.
+func (r *RulesetVersionActor) GetType() string {
+	if r == nil || r.Type == nil {
+		return ""
+	}
+	return *r.Type
+}
+
 // GetContext returns the Context field.
 func (r *RuleStatusCheck) GetContext() string {
 	if r == nil {

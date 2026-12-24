@@ -317,3 +317,52 @@ func (s *RepositoriesService) DeleteRuleset(ctx context.Context, owner, repo str
 
 	return s.client.Do(req, nil)
 }
+
+// ListRulesetVersions lists the historical versions of a repository ruleset.
+//
+// GitHub API docs: https://docs.github.com/rest/repos/rules?apiVersion=2022-11-28#get-repository-ruleset-history
+//
+//meta:operation GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history
+func (s *RepositoriesService) ListRulesetVersions(ctx context.Context, owner, repo string, rulesetID int64, opts *ListOptions) ([]*RulesetVersion, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/rulesets/%v/history", owner, repo, rulesetID)
+
+	u, err := addOptions(u, opts)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var versions []*RulesetVersion
+	resp, err := s.client.Do(req, &versions)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return versions, resp, nil
+}
+
+// GetRulesetVersion gets a historical version of a repository ruleset, including the state of the ruleset in that version.
+//
+// GitHub API docs: https://docs.github.com/rest/repos/rules?apiVersion=2022-11-28#get-repository-ruleset-version
+//
+//meta:operation GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}
+func (s *RepositoriesService) GetRulesetVersion(ctx context.Context, owner, repo string, rulesetID, versionID int64) (*RulesetVersion, *Response, error) {
+	u := fmt.Sprintf("repos/%v/%v/rulesets/%v/history/%v", owner, repo, rulesetID, versionID)
+
+	req, err := s.client.NewRequest(ctx, "GET", u, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	var version *RulesetVersion
+	resp, err := s.client.Do(req, &version)
+	if err != nil {
+		return nil, resp, err
+	}
+
+	return version, resp, nil
+}
